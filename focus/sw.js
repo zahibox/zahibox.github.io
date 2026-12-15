@@ -1,5 +1,5 @@
 // Zahi — Focus notebook service worker: works offline after the first visit.
-const CACHE = 'zahi-focus-v24';
+const CACHE = 'zahi-focus-v25';
 const CORE = ['./', './index.html', './app.css', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 
 self.addEventListener('install', (e) => {

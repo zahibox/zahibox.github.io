@@ -1555,6 +1555,7 @@
             </div>
           </div>
 
+          ${zahiJoinCard('dark')}
           <div class="mt-2 bg-[#2B170D]/75 border border-[#D5AB63]/55 rounded-2xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs text-[#F4DFB6] z-10">
             <a href="../night/" class="font-bold text-[#F8E396] underline underline-offset-4 py-1">للمزيد من الدفاتر التفاعلية لدى زاهي ←</a>
             <span>© جميع حقوق النشر محفوظة — زاهي | تفاصيل تزهو بك</span>
@@ -3661,6 +3662,7 @@
                   class="w-full bg-white/90 border border-[#CBB089] rounded-lg px-2.5 py-1 text-xs focus:outline-none" />
               </div>
 
+              ${zahiJoinCard('light')}
               <div class="bg-[#FFFDF8] border border-[#CBB089] rounded-2xl p-2.5 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2">
                   <div class="text-right">
@@ -4074,6 +4076,39 @@
     try {
       if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
     } catch (e) {}
+
+    /*************************************************************************
+     * JOIN ZAHI LIST: WhatsApp (email via Google Form can be added later)
+     *************************************************************************/
+    const ZAHI_WHATSAPP = '966551932032';
+    const ZAHI_WA_TEXT = 'هلا زاهي 🌿 جربت دفتر التركيز، وأبغى توصلني الدفاتر الجديدة';
+    const JOIN_KEY = 'zahi_focus_joined';
+
+    function zahiJoinCard(tone) {
+      let joined = false;
+      try { joined = !!localStorage.getItem(JOIN_KEY); } catch (e) {}
+      if (joined) return '';
+      const dark = tone === 'dark';
+      const box = dark
+        ? 'mt-2 bg-[#4E1D26] border border-[#D5AB63] text-[#FDF4E3]'
+        : 'bg-[#4E1D26] border border-[#D5AB63] text-[#FDF4E3]';
+      return `
+        <div class="${box} rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 z-10">
+          <div class="text-xs sm:text-sm font-bold leading-relaxed">🌿 تبغى نعلمك إذا نزل دفتر جديد؟</div>
+          <button type="button" onclick="joinZahiWhatsApp()" class="btn-cozy bg-[#25D366] hover:bg-[#1EBE5A] text-[#0B2E17] px-4 py-1.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5">
+            <span>💬</span><span>عبر واتساب</span>
+          </button>
+        </div>`;
+    }
+
+    function joinZahiWhatsApp() {
+      playSound('click');
+      const url = 'https://wa.me/' + ZAHI_WHATSAPP + '?text=' + encodeURIComponent(ZAHI_WA_TEXT);
+      try { localStorage.setItem(JOIN_KEY, JSON.stringify({ via: 'whatsapp', at: Date.now() })); } catch (e) {}
+      window.open(url, '_blank', 'noopener');
+      showToast('💬 شكراً لك! أرسل الرسالة في واتساب وبنعلمك بالجديد');
+      renderCurrentPage();
+    }
 
     window.addEventListener('DOMContentLoaded', () => {
       refreshBackupNotice();

@@ -1,0 +1,19 @@
+{
+  "name": "دفتر استعادة التركيز — زاهي",
+  "short_name": "دفتر التركيز",
+  "description": "دفتر استعادة التركيز التفاعلي — ١٦ صفحة لتنظيم المهام، مؤقت التركيز، وتفريغ المشتتات",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F9F4E8",
+  "theme_color": "#4E1D26",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

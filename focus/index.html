@@ -4084,21 +4084,61 @@
     const ZAHI_WA_TEXT = 'هلا زاهي 🌿 جربت دفتر التركيز، وأبغى توصلني الدفاتر الجديدة';
     const JOIN_KEY = 'zahi_focus_joined';
 
+    const ZAHI_FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScrasgKrOx33f7qofYyYeOhm0LY5RtKKKqjwstfWJTxPaYk1g/formResponse';
+    const ZAHI_FORM_EMAIL_FIELD = 'entry.1156161888';
+
     function zahiJoinCard(tone) {
       let joined = false;
       try { joined = !!localStorage.getItem(JOIN_KEY); } catch (e) {}
       if (joined) return '';
-      const dark = tone === 'dark';
-      const box = dark
+      const box = tone === 'dark'
         ? 'mt-2 bg-[#4E1D26] border border-[#D5AB63] text-[#FDF4E3]'
         : 'bg-[#4E1D26] border border-[#D5AB63] text-[#FDF4E3]';
       return `
-        <div class="${box} rounded-2xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 z-10">
-          <div class="text-xs sm:text-sm font-bold leading-relaxed">🌿 تبغى نعلمك إذا نزل دفتر جديد؟</div>
-          <button type="button" onclick="joinZahiWhatsApp()" class="btn-cozy bg-[#25D366] hover:bg-[#1EBE5A] text-[#0B2E17] px-4 py-1.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5">
-            <span>💬</span><span>عبر واتساب</span>
-          </button>
+        <div class="zahi-join ${box} rounded-2xl px-3.5 py-2.5 space-y-2 z-10">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs sm:text-sm font-bold leading-relaxed">🌿 تبغى نعلمك إذا نزل دفتر جديد؟</div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="joinZahiWhatsApp()" class="btn-cozy bg-[#25D366] hover:bg-[#1EBE5A] text-[#0B2E17] px-3.5 py-1.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1">
+                <span>💬</span><span>واتساب</span>
+              </button>
+              <button type="button" onclick="toggleZahiEmail(this)" class="btn-cozy bg-[#F9F4E8] hover:bg-white text-[#4A2E20] border border-[#D5AB63] px-3.5 py-1.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1">
+                <span>✉️</span><span>إيميل</span>
+              </button>
+            </div>
+          </div>
+          <form class="zahi-email hidden flex items-center gap-1.5" onsubmit="joinZahiEmail(event)">
+            <input type="email" required dir="ltr" inputmode="email" autocomplete="email" placeholder="name@example.com"
+              class="flex-1 min-w-0 bg-[#FFFDF8] text-[#3D2618] border border-[#D5AB63] rounded-full px-3 py-1.5 text-sm focus:outline-none" />
+            <button type="submit" class="btn-cozy bg-[#D5AB63] hover:bg-[#C99B42] text-[#4E1D26] px-4 py-1.5 rounded-full text-xs font-extrabold shrink-0">اشترك</button>
+          </form>
         </div>`;
+    }
+
+    function toggleZahiEmail(btn) {
+      playSound('click');
+      const form = btn.closest('.zahi-join').querySelector('.zahi-email');
+      form.classList.toggle('hidden');
+      if (!form.classList.contains('hidden')) form.querySelector('input').focus();
+    }
+
+    function joinZahiEmail(e) {
+      e.preventDefault();
+      const input = e.target.querySelector('input');
+      const email = (input.value || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showToast('اكتب إيميل صحيح'); return; }
+      const btn = e.target.querySelector('button');
+      btn.disabled = true; btn.textContent = '...';
+      const body = new URLSearchParams(); body.append(ZAHI_FORM_EMAIL_FIELD, email);
+      fetch(ZAHI_FORM_URL, { method: 'POST', mode: 'no-cors', body }).then(() => {
+        try { localStorage.setItem(JOIN_KEY, JSON.stringify({ via: 'email', at: Date.now() })); } catch (err) {}
+        playSound('click');
+        showToast('✉️ تم! بنعلمك أول ما ينزل الجديد');
+        renderCurrentPage();
+      }).catch(() => {
+        btn.disabled = false; btn.textContent = 'اشترك';
+        showToast('ما قدرنا نرسل — تأكد من الإنترنت وجرّب مرة ثانية');
+      });
     }
 
     function joinZahiWhatsApp() {

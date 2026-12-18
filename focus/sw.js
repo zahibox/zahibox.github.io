@@ -1,5 +1,5 @@
 // Zahi — Focus notebook service worker: works offline after the first visit.
-const CACHE = 'zahi-focus-v26';
+const CACHE = 'zahi-focus-v27';
 const CORE = ['./', './index.html', './app.css', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 
 self.addEventListener('install', (e) => {
@@ -8,7 +8,7 @@ self.addEventListener('install', (e) => {
 });
 
 self.addEventListener('activate', (e) => {
-  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))));
+  e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith('zahi-focus-') && k !== CACHE).map((k) => caches.delete(k)))));
   self.clients.claim();
 });
 

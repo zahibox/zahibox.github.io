@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101a36">
+  <title>ليلة تحت النجوم | زاهي</title>
+  <meta name="description" content="دفتر تفاعلي مجاني لسهرتكم: اختاروا الجو، اسحبوا فعالية، العبوا صيد النجوم، واحفظوا ذكرى ليلتكم.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="ليلة النجوم">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-180.png">
+  <link rel="canonical" href="https://zahibox.github.io/night/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="زاهي">
+  <meta property="og:locale" content="ar_SA">
+  <meta property="og:url" content="https://zahibox.github.io/night/">
+  <meta property="og:title" content="دفتر ليلة تحت النجوم — مجاني من زاهي">
+  <meta property="og:description" content="حطوا الجوالات على جنب: فعاليات، بطاقات مفاجأة، صيد النجوم، وبطاقة ذكرى لليلتكم.">
+  <meta property="og:image" content="https://zahibox.github.io/night/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --night: #101a36;
+      --night2: #17264a;
+      --navy: #22365e;
+      --gold: #d8b66d;
+      --gold2: #f0d89b;
+      --paper: #f8f0df;
+      --paper2: #fffaf0;
+      --ink: #26304b;
+      --muted: #676b7c;
+      --berry: #7a1f2b;
+      --berry2: #55141d;
+      --line: #dfcfaa;
+      --shadow: 0 18px 55px rgba(5, 10, 28, 0.52);
+      --radius: 24px;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% -15%, #3d5279 0%, #1b2a4d 45%, #0c142b 100%);
+      color: #f8f0df;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid #f2d89c;
+      outline-offset: 2px;
+    }
+
+    .stars-bg, .stars-bg:before, .stars-bg:after {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      z-index: 0;
+      background-image:
+        radial-gradient(2px 2px at 9% 14%, #fff6d9 60%, transparent 70%),
+        radial-gradient(1.5px 1.5px at 28% 31%, #fff 60%, transparent 70%),
+        radial-gradient(2px 2px at 70% 12%, #f5d88f 60%, transparent 70%),
+        radial-gradient(1.5px 1.5px at 84% 40%, #fff 60%, transparent 70%),
+        radial-gradient(1.5px 1.5px at 55% 68%, #fff 60%, transparent 70%),
+        radial-gradient(2px 2px at 19% 77%, #f8e8bc 60%, transparent 70%);
+      opacity: 0.48;
+    }
+    .stars-bg:before { transform: translate(40px, 55px) scale(1.2); opacity: 0.28; }
+    .stars-bg:after { transform: translate(-22px, 20px) scale(0.8); opacity: 0.22; }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 16px calc(108px + env(safe-area-inset-bottom));
+      min-height: 100vh;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 auto 12px;
+      max-width: 680px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid #d5b468;
+      background: #f5ebd4;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+    .brand-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-title { font-weight: 800; font-size: 16px; }
+    .brand-sub { font-size: 11px; color: #dcd0b4; }
+    .top-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .icon-btn {
+      border: 1px solid #c9aa65;
+      background: rgba(24, 38, 72, 0.92);
+      color: #f7edda;
+      border-radius: 12px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background 0.15s, transform 0.12s;
+    }
+    .icon-btn:hover { background: rgba(36, 56, 102, 0.98); }
+    .icon-btn:active { transform: translateY(1px); }
+
+    .install-banner {
+      display: none;
+      max-width: 680px;
+      margin: 0 auto 12px;
+      background: #fff3d5;
+      color: #36293d;
+      border: 1px solid #d5b468;
+      border-radius: 16px;
+      padding: 10px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+    .install-banner.show { display: flex; }
+
+    .progress-wrap {
+      max-width: 680px;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #eee4cf;
+      font-size: 12px;
+    }
+    .progress {
+      height: 7px;
+      flex: 1;
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress > span {
+      display: block;
+      height: 100%;
+      width: 8.33%;
+      background: linear-gradient(90deg, #c99b4b, #f2dfaa);
+      border-radius: inherit;
+      transition: width 0.25s ease;
+    }
+
+    .book {
+      max-width: 680px;
+      margin: 0 auto;
+      border: 1px solid #c5a762;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(24, 37, 68, 0.96), rgba(16, 26, 54, 0.98));
+      box-shadow: var(--shadow);
+      padding: 9px;
+      position: relative;
+      overflow: hidden;
+    }
+    .book:before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid #b99855;
+      border-radius: 23px;
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .page {
+      display: none;
+      position: relative;
+      min-height: min(72vh, 780px);
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #fffaf0, #f1e4c8);
+      color: var(--ink);
+      padding: 22px 20px 20px;
+      animation: appear 0.22s ease;
+    }
+    .page.active { display: flex; flex-direction: column; }
+    @keyframes appear {
+      from { opacity: 0.35; transform: translateY(5px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #dbc99f;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .page-head h1, .page-head h2 {
+      font-size: clamp(20px, 4.5vw, 27px);
+      margin: 0;
+      color: #1f2f4d;
+    }
+    .page-no {
+      font-weight: 800;
+      color: #7c581d;
+      background: #ead8aa;
+      border-radius: 99px;
+      padding: 6px 11px;
+      white-space: nowrap;
+      font-size: 12px;
+    }
+    .eyebrow { color: #7e5d29; font-size: 12px; font-weight: 700; margin: 0 0 3px; }
+    .page-body { flex: 1; min-height: 0; }
+
+    .page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 11px;
+      border-top: 1px solid #dfd2b5;
+      color: #6b5230;
+      font-size: 11px;
+      flex-wrap: wrap;
+    }
+    .page-footer img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid #d5bd82;
+      background: #f5ebd4;
+    }
+    .page-footer span { white-space: nowrap; }
+    .footer-sep { color: #b88b3d; }
+
+    .btn {
+      border: 0;
+      border-radius: 15px;
+      padding: 11px 16px;
+      font-weight: 800;
+      color: #fff8e9;
+      background: linear-gradient(140deg, var(--berry), var(--berry2));
+      box-shadow: 0 4px 0 #380c12, 0 8px 16px rgba(37, 27, 44, 0.16);
+      transition: transform 0.12s, filter 0.12s;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(1.05); }
+    .btn:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 2px 0 #380c12; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn.gold {
+      color: #2f241c;
+      background: linear-gradient(140deg, #efd990, #c9a154);
+      box-shadow: 0 4px 0 #9f752f, 0 8px 16px rgba(37, 27, 44, 0.16);
+    }
+    .btn.gold:active:not(:disabled) { box-shadow: 0 2px 0 #9f752f; }
+    .btn.ghost {
+      background: #fff9ec;
+      color: #54382f;
+      border: 1px solid #d8bd82;
+      box-shadow: none;
+    }
+    .btn.ghost:hover:not(:disabled) { background: #f8efd9; }
+    .btn.small { padding: 8px 12px; font-size: 12px; border-radius: 12px; }
+    .btnrow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .muted { color: var(--muted); font-size: 13px; line-height: 1.75; }
+
+    .field-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 13px; font-weight: 800; color: #463a4b; }
+    .field input, .field textarea, .field select {
+      width: 100%;
+      border: 1px solid #d7c59e;
+      border-radius: 13px;
+      padding: 10px 12px;
+      background: #fffdf8;
+      color: #26304b;
+    }
+    .field textarea { min-height: 78px; resize: vertical; }
+
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+    .chip {
+      border: 1px solid #d5c29a;
+      background: #fffaf0;
+      color: #4f4348;
+      border-radius: 99px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .chip.active { background: #22355a; color: #fff3cf; border-color: #d2af61; }
+
+    /* Cover */
+    .cover { padding: 0; background: #0b1530; color: #fff4dc; }
+    .cover-art {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #0a1634 0%, #17284c 50%, #57464b 100%);
+      overflow: hidden;
+    }
+    .cover-art:before {
+      content: "";
+      position: absolute;
+      width: 106px;
+      height: 106px;
+      left: 12%;
+      top: 10%;
+      border-radius: 50%;
+      background: #f8e8bd;
+      box-shadow: 0 0 55px rgba(255, 223, 141, 0.55);
+    }
+    .cover-art svg { position: absolute; inset: auto 0 0; width: 100%; height: 50%; }
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      min-height: min(72vh, 780px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      padding: 34px 22px 22px;
+    }
+    .cover-kicker {
+      border: 1px solid #d8b66d;
+      color: #f5d994;
+      border-radius: 99px;
+      padding: 6px 14px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      background: rgba(16, 26, 54, 0.55);
+    }
+    .cover h1 {
+      font-size: clamp(36px, 8vw, 56px);
+      line-height: 1.15;
+      margin: 6px 0 10px;
+      text-shadow: 0 4px 16px rgba(6, 11, 32, 0.75);
+    }
+    .cover .tagline { font-size: 16px; color: #f5e8c9; margin: 0 0 16px; }
+    .camp-labels { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 10px 0 16px; }
+    .camp-label {
+      font-size: 12px;
+      color: #f2e4c4;
+      border: 1px solid rgba(216, 182, 109, 0.65);
+      border-radius: 99px;
+      padding: 6px 12px;
+      background: rgba(16, 26, 54, 0.58);
+    }
+    .cover-cta { margin-top: auto; display: flex; flex-direction: column; gap: 10px; width: min(100%, 290px); }
+    .cover .page-footer {
+      color: #f1e1be;
+      border-color: rgba(255, 255, 255, 0.25);
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    /* Weather & Constellation */
+    .constellation {
+      height: 126px;
+      width: 100%;
+      border: 1px solid #ddc884;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #192c53, #263c63);
+      margin-top: 14px;
+      padding: 8px;
+    }
+    .constellation svg { width: 100%; height: 100%; }
+    .weather-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .weather-card {
+      border: 1px solid #d6c29a;
+      border-radius: 16px;
+      padding: 12px;
+      background: #fffdf7;
+      text-align: right;
+      color: #363a50;
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .weather-card:hover { transform: translateY(-2px); }
+    .weather-card.selected { border: 2px solid #a87b2d; background: #f7edce; }
+    .weather-card .wicon { font-size: 23px; }
+    .weather-card strong { display: block; margin: 4px 0; }
+    .weather-task { font-size: 12px; line-height: 1.65; color: #5f6372; }
+    .status-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: #213459;
+      color: #fff2d0;
+      line-height: 1.7;
+      font-size: 13px;
+    }
+    .status-box strong { color: #f4d68d; }
+
+    /* Activities */
+    .activity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+    .activity-card {
+      border: 1px solid #dac89f;
+      background: #fffdf7;
+      color: #35394f;
+      border-radius: 15px;
+      padding: 10px 7px;
+      text-align: center;
+      min-height: 92px;
+      transition: transform 0.12s;
+    }
+    .activity-card:hover { transform: translateY(-2px); }
+    .activity-card .aicon { display: block; font-size: 22px; margin-bottom: 4px; }
+    .activity-card b { font-size: 12px; line-height: 1.35; display: block; }
+    .activity-card.selected { border: 2px solid var(--berry); background: #f8ecee; }
+    .activity-card small { display: block; color: #756250; margin-top: 4px; font-size: 11px; }
+    .selected-count { font-weight: 800; color: var(--berry); }
+    .activity-detail {
+      background: #fffdf7;
+      border: 1px solid #d7c49a;
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .activity-hero { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+    .activity-hero .big-icon { font-size: 36px; }
+    .meta-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .meta-pill {
+      background: #f0e4c8;
+      border-radius: 99px;
+      padding: 5px 11px;
+      color: #5c4632;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Quick Draw Cards (Page 5) */
+    .draw-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .draw-card {
+      border: 1px solid #d4bc7c;
+      border-radius: 16px;
+      padding: 14px 10px;
+      background: linear-gradient(160deg, #1b2d52, #101b38);
+      color: #f8eccf;
+      text-align: center;
+      min-height: 168px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.14s, background 0.2s;
+    }
+    .draw-card:hover { transform: translateY(-2px); }
+    .draw-card.revealed {
+      background: #fffdf7;
+      color: #26304b;
+      border: 2px solid #c7a054;
+    }
+    .draw-card strong { font-size: 14px; }
+    .draw-card small { font-size: 11px; color: inherit; opacity: 0.82; }
+
+    /* Star Hunt & Group Prompts (Page 6) */
+    .game-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      color: #2b354e;
+      font-weight: 800;
+      font-size: 13px;
+    }
+    .game-board {
+      height: 250px;
+      position: relative;
+      border: 1px solid #d5bd7d;
+      border-radius: 19px;
+      overflow: hidden;
+      background: radial-gradient(ellipse at 50% 115%, #4b5473, #192a4f 58%, #0c1733);
+    }
+    .game-star {
+      position: absolute;
+      border: 0;
+      background: none;
+      font-size: 28px;
+      line-height: 1;
+      padding: 4px;
+      filter: drop-shadow(0 0 10px #ffd76a);
+      transition: transform 0.1s;
+    }
+    .game-star:active { transform: scale(0.7); }
+    .prompt-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    .prompt-btn {
+      border: 1px solid #d5bd7d;
+      border-radius: 13px;
+      padding: 9px 6px;
+      background: #fffaf0;
+      color: #3c3547;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .prompt-btn.active { background: #22355a; color: #fff3cf; border-color: #d2af61; }
+    .prompt-box {
+      min-height: 52px;
+      margin-top: 8px;
+      background: #f1e5cb;
+      border: 1px solid #dfd0ae;
+      border-radius: 13px;
+      padding: 10px 12px;
+      color: #3d3344;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    /* Session & Freehand Canvas (Page 7) */
+    .session-box {
+      background: #fffdf8;
+      border: 1px solid #d8c69f;
+      border-radius: 18px;
+      padding: 14px;
+    }
+    .sketch-wrap {
+      margin-top: 14px;
+      border: 1px solid #d5c198;
+      border-radius: 16px;
+      padding: 12px;
+      background: #fbf5e6;
+    }
+    .sketch-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .sketch-canvas {
+      width: 100%;
+      height: 185px;
+      display: block;
+      border-radius: 12px;
+      border: 1px dashed #c7ad77;
+      background: #fffef9;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    /* Photo Stage (Page 8) */
+    .photo-stage {
+      position: relative;
+      min-height: 270px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid #d2b46a;
+      background: linear-gradient(180deg, #11244a, #263b60 65%, #5b4c4a);
+      display: grid;
+      place-items: center;
+    }
+    .photo-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+    }
+    .photo-caption {
+      position: relative;
+      z-index: 3;
+      margin-top: auto;
+      margin-bottom: 14px;
+      max-width: 92%;
+      text-align: center;
+      color: #fff3d0;
+      font-weight: 800;
+      background: rgba(16, 26, 54, 0.72);
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-size: 13px;
+    }
+    .photo-sticker {
+      position: absolute;
+      z-index: 4;
+      font-size: 28px;
+      line-height: 1;
+      user-select: none;
+      touch-action: none;
+      cursor: grab;
+    }
+    .photo-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; align-items: center; }
+
+    /* Memories Log (Page 9) */
+    .memory-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .memory-card {
+      border: 1px solid #d7c39b;
+      border-radius: 15px;
+      background: #fffdf7;
+      padding: 11px 12px;
+      text-align: right;
+      color: #373746;
+    }
+    .memory-card.selected { border: 2px solid var(--berry); background: #f8ecee; }
+    .memory-card strong { font-size: 13px; display: block; margin-bottom: 3px; }
+    .memory-card small { font-size: 12px; color: #676775; line-height: 1.5; display: block; }
+
+    /* Best of Night Summary & Voting (Page 10) */
+    .vote-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .vote-card {
+      border: 1px solid #d7c59c;
+      border-radius: 16px;
+      background: #fffdf7;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .vote-card small { color: #756454; font-size: 11px; font-weight: 700; }
+    .vote-card strong { font-size: 14px; color: #22304c; display: block; }
+    .vote-actions { display: flex; gap: 8px; }
+    .vote-button {
+      border: 1px solid #d5c195;
+      border-radius: 99px;
+      background: #f5ead0;
+      padding: 6px 11px;
+      color: #3d3344;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .vote-button.voted { background: #f7d5da; border-color: var(--berry); color: var(--berry); }
+
+    /* Final Night Card (Page 11) */
+    .summary-card {
+      background: #fffdf7;
+      border: 1px solid #d8c49a;
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .summary-title { text-align: center; font-size: 21px; font-weight: 900; color: var(--berry); margin: 0 0 12px; }
+    .summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .summary-item { padding: 10px 12px; border-radius: 13px; background: #f3e8d0; }
+    .summary-item small { display: block; color: #756454; font-size: 11px; margin-bottom: 2px; }
+    .summary-item strong { font-size: 13px; color: #25304b; }
+
+    /* Bottom Navigation & Toast */
+    .navdock {
+      position: fixed;
+      z-index: 10;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: linear-gradient(180deg, rgba(16, 26, 54, 0), rgba(16, 26, 54, 0.96) 35%);
+      display: flex;
+      justify-content: center;
+    }
+    .nav-inner {
+      width: min(680px, 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .nav-btn { min-width: 112px; }
+    .nav-count { font-size: 12px; color: #eadbb9; text-align: center; font-weight: 700; }
+    .toast {
+      position: fixed;
+      z-index: 30;
+      bottom: 84px;
+      left: 50%;
+      transform: translate(-50%, 14px);
+      opacity: 0;
+      pointer-events: none;
+      background: #fffaf0;
+      color: #24304c;
+      border: 1px solid #d3b76b;
+      border-radius: 99px;
+      padding: 10px 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.2s, transform 0.2s;
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (min-width: 768px) {
+      .app { max-width: 860px; padding: 22px 24px calc(112px + env(safe-area-inset-bottom)); }
+      .topbar, .progress-wrap, .book, .install-banner, .nav-inner { max-width: 760px; }
+      .page { padding: 28px 28px 24px; }
+      .weather-grid, .memory-list, .vote-list, .summary-grid { gap: 12px; }
+    }
+    @media (max-width: 540px) {
+      .field-grid, .weather-grid, .memory-list, .vote-list, .summary-grid { grid-template-columns: 1fr; }
+      .activity-grid, .draw-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .prompt-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-btn { min-width: 96px; padding: 10px 12px; font-size: 13px; }
+    }
+
+    /* ---- Zahi edition: additions and overrides ---- */
+    [hidden] { display: none !important; }
+    html { scroll-behavior: auto; }
+    body { font-family: Tajawal, system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; -webkit-tap-highlight-color: transparent; }
+    .btn { min-height: 44px; }
+    .icon-btn, .chip, .btn.small, .vote-button { min-height: 40px; }
+    .field input { min-height: 46px; }
+    .prompt-btn { min-height: 44px; }
+    input, textarea { font-size: 16px; } /* iPhone zooms in on smaller inputs */
+    .page-footer { text-align: center; }
+    .page-footer span { white-space: normal; }
+    .status-box strong { font-size: 15px; }
+
+    .notice { max-width: 680px; margin: 0 auto 12px; background: #f8e396; color: #3d2618; border: 2px solid #c99b42; border-radius: 16px; padding: 10px 14px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+    .notice > div:first-child { flex: 1 1 230px; }
+    .notice-actions { display: flex; gap: 8px; }
+
+    .cover-art:before { display: none; }
+    .cover-moon { width: 74px; height: 74px; margin: 8px auto 24px; border-radius: 50%; background: #f8e8bd; box-shadow: 0 0 55px rgba(255, 223, 141, 0.55); flex: none; }
+
+    .ok-tag { font-style: normal; font-size: 11px; color: #7a1f2b; background: #f8ecee; border-radius: 99px; padding: 2px 8px; margin-inline-start: 4px; }
+    .activity-detail h2 { margin: 0; color: #22304c; }
+    .activity-detail li { margin: 5px 0; }
+    .empty { text-align: center; color: #5f6372; background: #fffdf7; border: 1px dashed #d1b77a; border-radius: 15px; padding: 18px 14px; margin: 0 0 10px; font-size: 14px; grid-column: 1 / -1; }
+    .draw-icon { font-size: 28px; }
+    .sub-title { font-size: 15px; margin: 18px 0 6px; color: #22304c; }
+
+    .game-buttons { display: flex; gap: 6px; }
+    .game-board { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+    .game-star { padding: 10px; font-size: 30px; }
+    .score-form, .score-board { margin-top: 12px; background: #fffdf7; border: 1px solid #d7c49a; border-radius: 16px; padding: 12px 14px; color: #22304c; }
+    .score-form .chip-row { margin: 8px 0; }
+    .score-title { display: flex; align-items: center; justify-content: space-between; }
+    .score-board ol { list-style: none; margin: 8px 0 0; padding: 0; }
+    .score-board li { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid #eadfc4; overflow-wrap: anywhere; }
+    .inline-form { display: flex; gap: 8px; }
+    .inline-form input { flex: 1; min-width: 0; border: 1px solid #d7c59e; border-radius: 13px; padding: 8px 12px; background: #fffdf8; color: #26304b; }
+
+    .sketch-tools { justify-content: flex-start; margin-top: 8px; }
+    .sketch-canvas { height: 230px; }
+
+    .photo-stage { container-type: inline-size; width: 100%; max-width: 400px; min-height: 0; aspect-ratio: 4 / 5; margin: 0 auto; }
+    .photo-hint { position: absolute; z-index: 1; padding: 0 24px; text-align: center; color: #dcd0b4; font-size: 14px; }
+    .photo-caption { font-size: 4.8cqw; align-self: end; }
+    .photo-sticker { font-size: 10cqw; }
+    .photo-actions { justify-content: center; }
+    .photo-field { margin-top: 12px; }
+
+    .memory-wrap { position: relative; }
+    .memory-card { width: 100%; height: 100%; padding-inline-end: 48px; overflow-wrap: anywhere; }
+    .memory-del { position: absolute; inset-inline-end: 4px; top: 4px; width: 40px; height: 40px; border: 0; background: none; color: #8a6b5c; font-size: 15px; }
+    .vote-card strong { overflow-wrap: anywhere; }
+    .vote-button { padding: 6px 16px; touch-action: manipulation; }
+
+    .story-img { display: block; width: 100%; max-width: 330px; height: auto; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 20px; border: 2px solid #d2b46a; background: #17264a; }
+    .check { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin-top: 8px; font-size: 14px; font-weight: 700; }
+    .check input { width: 20px; height: 20px; accent-color: #7a1f2b; }
+    .btnrow.center { justify-content: center; }
+    .focus-link { display: block; text-align: center; margin-top: 18px; padding: 10px; color: #4e1d26; font-weight: 800; font-size: 14px; text-underline-offset: 4px; }
+
+    .join { max-width: 680px; margin: 14px auto 0; background: #4e1d26; color: #fdf4e3; border: 1px solid #d5ab63; border-radius: 18px; padding: 12px 14px; font-size: 14px; }
+    .join-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .join-buttons { display: flex; gap: 8px; }
+    .join .inline-form { margin-top: 10px; }
+    .btn.wa { background: #25d366; color: #0b2e17; box-shadow: none; }
+
+    .toast { white-space: normal; width: max-content; max-width: calc(100vw - 32px); text-align: center; border-radius: 18px; }
+
+    @media (min-width: 768px) { .notice, .join { max-width: 760px; } }
+    @media (max-width: 540px) { .weather-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .top-actions { width: 100%; } .icon-btn { flex: 1 1 auto; padding: 7px 6px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    @media (max-width: 360px) { .top-actions { gap: 4px; } .icon-btn { font-size: 11px; padding: 6px 3px; } .nav-btn { min-width: 0; font-size: 12px; padding: 10px 8px; white-space: nowrap; } .nav-count { white-space: nowrap; } }
+  </style>
+</head>
+<body>
+  <div class="stars-bg" aria-hidden="true"></div>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-logo-badge"><img src="./icons/icon-192.png" alt="" width="46" height="46"></div>
+        <div>
+          <div class="brand-title">دفتر ليلة تحت النجوم</div>
+          <div class="brand-sub">زاهي | تفاصيل تزهو بك</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="installTopBtn">⬇ تثبيت</button>
+        <button type="button" class="icon-btn" id="backupBtn">💾 حفظ نسخة</button>
+        <button type="button" class="icon-btn" id="restoreBtn">📂 استعادة</button>
+        <button type="button" class="icon-btn" id="resetBtn">↺ ليلة جديدة</button>
+        <input type="file" id="restoreFileInput" accept="application/json,.json" hidden>
+      </div>
+    </header>
+    <div class="install-banner" id="installBanner">
+      <span>ثبّتوا الدفتر على جوالكم، ويفتح حتى بدون نت.</span>
+      <button type="button" class="btn gold small" id="installBannerBtn">تثبيت الدفتر</button>
+    </div>
+    <div class="notice" id="backupNotice" hidden>
+      <div><strong>📌 ليلتكم محفوظة على هذا الجهاز بس، وبشكل مؤقت.</strong> احفظوا نسخة عشان ما تضيع ذكرياتكم.</div>
+      <div class="notice-actions">
+        <button type="button" class="btn small" id="noticeBackupBtn">💾 احفظوا نسخة</button>
+        <button type="button" class="btn small ghost" id="noticeLaterBtn">لاحقاً</button>
+      </div>
+    </div>
+    <div class="progress-wrap">
+      <span id="pageLabel">الغلاف</span>
+      <div class="progress"><span id="progressBar"></span></div>
+      <span id="pageNumber">١ من ١٢</span>
+    </div>
+
+    <div class="book" id="book">
+      <section class="page cover active" data-page="0" aria-label="الغلاف">
+        <div class="cover-art" aria-hidden="true">
+          <svg viewBox="0 0 700 390" preserveAspectRatio="xMidYMax slice" role="presentation">
+            <path d="M0 240 Q120 155 250 245 T500 220 T700 238 V390 H0Z" fill="#263957"/>
+            <path d="M0 292 Q150 215 290 280 T560 260 T700 280 V390 H0Z" fill="#172441"/>
+            <path d="M0 343 Q150 275 300 330 T700 314 V390 H0Z" fill="#0a142b"/>
+            <path d="M365 300 L440 195 L525 300Z" fill="#392d35" stroke="#cba65c" stroke-width="4"/>
+            <path d="M418 300 L440 225 L467 300Z" fill="#e6b95e" opacity=".65"/>
+            <path d="M54 316 L110 226 L167 316Z" fill="#202c42" stroke="#b9995a" stroke-width="3"/>
+          </svg>
+        </div>
+        <div class="cover-content">
+          <span class="cover-kicker">دفتر تفاعلي مجاني لسهرتكم</span>
+          <h1>ليلة تحت<br>النجوم</h1>
+          <p class="tagline">ليلة نلعبها… ونحتفظ بها ✦</p>
+          <div class="camp-labels">
+            <span class="camp-label">✦ ألعاب وجلسة</span>
+            <span class="camp-label">📷 ذكريات وصور</span>
+            <span class="camp-label">☾ يشتغل بدون نت</span>
+          </div>
+          <div class="cover-moon" aria-hidden="true"></div>
+          <div class="cover-cta">
+            <button type="button" class="btn gold" data-goto="1">ابدأوا الليلة ✦</button>
+            <button type="button" class="btn ghost" data-goto="3">ايش نسوي الليلة؟</button>
+          </div>
+          <div class="page-footer"><span>© جميع حقوق النشر محفوظة — زاهي | تفاصيل تزهو بك</span></div>
+        </div>
+      </section>
+
+      <section class="page" data-page="1">
+        <div class="page-head"><div><p class="eyebrow">نبدأ بتفاصيل ليلتنا</p><h1>سماء ليلتنا</h1></div><span class="page-no">٢ من ١٢</span></div>
+        <div class="page-body">
+          <div class="field-grid">
+            <div class="field"><label for="sessionDate">التاريخ</label><input id="sessionDate" data-field="date" type="date"></div>
+            <div class="field"><label for="sessionTime">متى نبدأ؟</label><input id="sessionTime" data-field="time" type="time"></div>
+            <div class="field full"><label for="sessionPlace">وين؟</label><input id="sessionPlace" data-field="place" maxlength="60" placeholder="مثال: السطح، الحوش، البر"></div>
+            <div class="field full"><label for="participants">مين معنا؟</label><textarea id="participants" data-field="participants" placeholder="اكتبوا الأسماء وبينها فاصلة: سعد، نورة، فهد"></textarea></div>
+          </div>
+          <div class="constellation" aria-hidden="true">
+            <svg viewBox="0 0 500 135">
+              <path d="M55 96 L132 54 L209 80 L275 30 L352 60 L438 22 M132 54 L164 112 L209 80 L275 30 L302 105 L352 60" fill="none" stroke="#d8bd74" stroke-width="1.5" stroke-dasharray="3 5"/>
+              <g fill="#fff0b8" stroke="#e8ce7e" stroke-width="2">
+                <circle cx="55" cy="96" r="5"/><circle cx="132" cy="54" r="5"/><circle cx="209" cy="80" r="5"/>
+                <circle cx="275" cy="30" r="6"/><circle cx="352" cy="60" r="5"/><circle cx="438" cy="22" r="5"/>
+              </g>
+            </svg>
+          </div>
+          <p class="muted">كل ما كتبتوا تفاصيل أكثر، طلعت بطاقة ليلتكم أحلى في النهاية.</p>
+        </div>
+        <div class="page-footer"><span>© جميع حقوق النشر محفوظة — زاهي | تفاصيل تزهو بك</span></div>
+      </section>
+
+      <section class="page" data-page="2">
+        <div class="page-head"><div><p class="eyebrow">اختاروا مزاج السهرة</p><h1>تحدي جو الليلة</h1></div><span class="page-no">٣ من ١٢</span></div>
+        <div class="page-body">
+          <div class="weather-grid" id="weatherGrid"></div>
+          <div class="status-box" id="weatherResult" aria-live="polite"></div>
+          <div class="btnrow">
+            <button type="button" class="btn gold" id="randomWeatherBtn">اسحبوا لنا جو ✦</button>
+            <button type="button" class="btn" id="acceptWeatherBtn">هذا جو ليلتنا</button>
+          </div>
+        </div>
+        <div class="page-footer"><span>© جميع حقوق النشر محفوظة — زاهي | تفاصيل تزهو بك</span></div>
+      </section>
+
+      <section class="page" data-page="3">
+        <div class="page-head"><div><p class="eyebrow">اختاروا اللي يناسبكم</p><h1>ايش نسوي الليلة؟</h1></div><span class="page-no">٤ من ١٢</span></div>
+        <div class="page-body">
+          <div class="chip-row" id="activityFilters"></div>
+          <p class="muted">اخترتوا: <span class="selected-count" id="selectedCount">٠</span></p>
+          <div class="activity-grid" id="activityGrid"></div>
+          <div class="btnrow">
+            <button type="button" class="btn gold" id="openActivityBtn">كيف نلعبها؟ ←</button>
+            <button type="button" class="btn ghost" data-goto="5">محتارين؟ اسحبوا مفاجأة ✦</button>
+          </div>
+        </div>
+        <div class="page-footer"><span>© جميع حقوق النشر محفوظة — زاهي | تفاصيل تزهو بك</span></div>
+      </section>
+
+      <section class="page" data-page="4">
+        <div class="page-head"><div><p class="eyebrow">جاهزين؟</p><h1>تفاصيل الفعالية</h1></div><span class="page-no">٥ من ١٢</span></div>
+        <div class="page-body">
+          <div class="chip-row" id="activityTabs"></div>
+          <div class="activity-detail" id="activityDetail"></div>
+          <div class="status-box" id="activityTimerBox" hidden></div>
+          <div class="btnrow">
+            <button type="button" class="btn gold" id="startActivityBtn">ابدأوا المؤقت</button>
+            <button type="button" class="btn" id="stopActivityBtn" hidden>أوقفوا المؤقت</button>
+            <button type="button" class="btn ghost" data-goto="3">اختاروا غيرها</button>
+          </div>
+        </div>
+        <div class="page-footer"><span>© جميع حقوق النشر محفوظة — زاهي | تفاصيل تزهو بك</span></div>
+      </section>
+
+      <section class="page" data-page="5">
+        <div class="page-head"><div><p class="eyebrow">خلّوا الحظ يختار لكم</p><h1>مفاجأة الليلة</h1></div><span class="page-no">٦ من ١٢</span></div>
+        <div class="page-body">
+          <p class="muted">اضغطوا على بطاقة وتطلع لكم فعالية. إذا عجبتكم، أضيفوها لليلتكم.</p>
+          <div class="draw-grid" id="drawGrid"></div>
+          <div class="btnrow"><button type="button" class="btn gold" id="newDrawBtn">بطاقات جديدة ✦</button></div>
+        </div>
+        <div class="page-footer"><span>© جميع حقوق النشر محفوظة — زاهي | تفاصيل تزهو بك</span></div>
+      </section>
+
+      <section class="page" data-page="6">
+        <div class="page-head"><div><p class="eyebrow">٤٥ ثانية… مين يجمع أكثر؟</p><h1>صيد النجوم</h1></div><span class="page-no">٧ من ١٢</span></div>
+        <div class="page-body">
+          <div class="game-head">
+            <span>الوقت: <b id="gameTime">٠٠:٤٥</b></span>
+            <span>النتيجة: <b id="gameScore">٠</b> ⭐</span>
+            <div class="game-buttons">
+              <button type="button" class="btn small gold" id="gameStartBtn">ابدأوا الصيد</button>
+              <button type="button" class="btn small ghost" id="gameResetBtn">إعادة</button>
+            </div>
+          </div>
+          <div class="game-board" id="gameBoard" aria-label="اضغطوا النجوم واصطادوها"></div>
+          <form class="score-form" id="scoreForm" hidden>
+            <strong id="scoreAsk"></strong>
+            <div class="chip-row" id="scoreNames"></div>
+            <div class="inline-form"><input id="scoreName" maxlength="24" aria-label="اسم اللاعب" placeholder="اسم اللاعب"><button type="submit" class="btn small">احفظوا</button></div>
+          </form>
+          <div class="score-board" id="scoreBoard" hidden>
+            <div class="score-title"><strong>ترتيب اللاعبين</strong><button type="button" class="btn small ghost" id="clearScoresBtn">تصفير</button></div>
+            <ol id="scoreList"></ol>
+          </div>
+          <h2 class="sub-title">فقرات خفيفة للمجموعة</h2>
+          <div class="prompt-row">
+            <button type="button" class="prompt-btn" data-prompt="camera">📷 لقطة جماعية</button>
+            <button type="button" class="prompt-btn" data-prompt="song">🎵 خمّنوا اللحن</button>
+            <button type="button" class="prompt-btn" data-prompt="scene">🎬 مشهد سريع</button>
+            <button type="button" class="prompt-btn" data-prompt="gift">🎁 نقطة لطف</button>
+          </div>
+          <div class="prompt-box" id="promptText" aria-live="polite">اختاروا فقرة من فوق، وتطلع لكم فكرة سريعة.</div>
+        </div>
+        <div class="page-footer"><span>© جميع حقوق النشر محفوظة — زاهي | تفاصيل تزهو بك</span></div>
+      </section>
+
+      <section class="page" data-page="7">
+        <div class="page-head"><div><p class="eyebrow">جهّزوا وارسموا</p><h1>صفحة جلستنا</h1></div><span class="page-no">٨ من ١٢</span></div>
+        <div class="page-body">
+          <div class="session-box">
+            <div class="field-grid">
+              <div class="field"><label for="planFood">ايش بناكل؟</label><input id="planFood" data-field="food" maxlength="60" placeholder="برجر، فشار، تمر…"></div>
+              <div class="field"><label for="planDrink">ايش بنشرب؟</label><input id="planDrink" data-field="drink" maxlength="60" placeholder="قهوة، شاي، كرك…"></div>
+              <div class="field full"><label for="planBring">ايش نجيب معنا؟</label><textarea id="planBring" data-field="bring" placeholder="بطانيات، إضاءة، ألعاب، أكواب…"></textarea></div>
+            </div>
+            <div class="sketch-wrap">
+              <strong>ارسموا أو اكتبوا بيدكم</strong>
+              <div class="sketch-tools">
+                <button type="button" class="chip active" data-pen="#7a1f2b">قلم عنابي</button>
+                <button type="button" class="chip" data-pen="#1f2f4d">قلم كحلي</button>
+                <button type="button" class="btn small ghost" id="clearSketchBtn">مسح</button>
+                <button type="button" class="btn small gold" id="saveSketchBtn">حفظ الرسمة</button>
+              </div>
+              <canvas class="sketch-canvas" id="sketchCanvas" aria-label="مساحة للرسم والكتابة باليد"></canvas>
+            </div>
+          </div>
+          <p class="muted">كل شي ينحفظ تلقائياً على هذا الجهاز.</p>
+        </div>
+        <div class="page-footer"><span>© جميع حقوق النشر محفوظة — زاهي | تفاصيل تزهو بك</span></div>
+      </section>
+
+      <section class="page" data-page="8">
+        <div class="page-head"><div><p class="eyebrow">صورة وحدة تكفي</p><h1>صورة الليلة</h1></div><span class="page-no">٩ من ١٢</span></div>
+        <div class="page-body">
+          <div class="photo-stage" id="photoStage">
+            <img id="nightPhoto" alt="صورة الليلة" hidden>
+            <p class="photo-hint" id="photoHint">صورتكم بتطلع هنا، وبعدها في بطاقة ليلتكم ✦</p>
+            <div class="photo-caption" id="photoCaption">ليلة تحت النجوم ✦</div>
+          </div>
+          <div class="photo-actions">
+            <button type="button" class="btn small" id="photoPick">📷 اختاروا صورة</button>
+            <button type="button" class="btn small gold" id="downloadPhotoBtn">حفظ الصورة</button>
+            <input id="photoUpload" type="file" accept="image/*" hidden>
+          </div>
+          <div class="field photo-field"><label for="captionInput">العبارة اللي على الصورة</label><input id="captionInput" data-field="photoCaption" maxlength="40" placeholder="اكتبوا عبارة قصيرة"></div>
+          <div class="photo-actions">
+            <button type="button" class="chip" data-sticker="🌙">🌙 قمر</button>
+            <button type="button" class="chip" data-sticker="⭐">⭐ نجمة</button>
+            <button type="button" class="chip" data-sticker="🏮">🏮 فانوس</button>
+            <button type="button" class="chip" data-sticker="💛">💛 قلب</button>
+            <button type="button" class="chip" data-sticker="✨">✨ بريق</button>
+            <button type="button" class="btn small ghost" id="clearStickersBtn">مسح الملصقات</button>
+          </div>
+          <p class="muted">اسحبوا الملصقات داخل الصورة وحطوها وين ما تبغون. الصورة تبقى على جهازكم وما تنرسل لأحد.</p>
+        </div>
+        <div class="page-footer"><span>© جميع حقوق النشر محفوظة — زاهي | تفاصيل تزهو بك</span></div>
+      </section>
+
+      <section class="page" data-page="9">
+        <div class="page-head"><div><p class="eyebrow">اكتبوا اللي ما تبغون تنسونه</p><h1>ذكريات ليلتنا</h1></div><span class="page-no">١٠ من ١٢</span></div>
+        <div class="page-body">
+          <div class="memory-list" id="memoryList"></div>
+          <p class="muted">أفكار تبدأون فيها:</p>
+          <div class="chip-row" id="memoryIdeas"></div>
+          <div class="field-grid">
+            <div class="field"><label for="memoryTitle">عنوان الذكرى</label><input id="memoryTitle" maxlength="60" placeholder="مثال: ضحكة ما وقفت"></div>
+            <div class="field"><label for="memoryDetail">ايش صار؟</label><input id="memoryDetail" maxlength="120" placeholder="تفصيل صغير"></div>
+          </div>
+          <div class="btnrow"><button type="button" class="btn gold" id="addMemoryBtn">أضيفوا الذكرى</button></div>
+          <p class="muted">اضغطوا على ذكرى عشان تطلع في بطاقة ليلتكم.</p>
+        </div>
+        <div class="page-footer"><span>© جميع حقوق النشر محفوظة — زاهي | تفاصيل تزهو بك</span></div>
+      </section>
+
+      <section class="page" data-page="10">
+        <div class="page-head"><div><p class="eyebrow">كل واحد له صوت</p><h1>الأفضل في الليلة</h1></div><span class="page-no">١١ من ١٢</span></div>
+        <div class="page-body">
+          <p class="muted">مرّروا الجوال بينكم، وكل واحد يضغط 👍 أو ❤️ على اللي عجبه.</p>
+          <div class="vote-list" id="voteGrid"></div>
+          <div class="btnrow"><button type="button" class="btn small ghost" id="resetVotesBtn">تصفير الأصوات</button></div>
+        </div>
+        <div class="page-footer"><span>© جميع حقوق النشر محفوظة — زاهي | تفاصيل تزهو بك</span></div>
+      </section>
+
+      <section class="page" data-page="11">
+        <div class="page-head"><div><p class="eyebrow">ذكرى تبقى بعد السهرة</p><h1>بطاقة ليلتنا</h1></div><span class="page-no">١٢ من ١٢</span></div>
+        <div class="page-body">
+          <p class="empty" id="storyEmpty" hidden>بطاقتكم لسا فاضية. اختاروا جو وفعالية، وحطوا صورة، وارجعوا لها.</p>
+          <img class="story-img" id="storyImg" alt="بطاقة ليلتنا" width="1080" height="1920">
+          <label class="check"><input type="checkbox" id="showNames"> اعرضوا أسماءنا في البطاقة</label>
+          <div class="btnrow center">
+            <button type="button" class="btn gold" id="shareStoryBtn">📲 انشروها في الستوري</button>
+            <button type="button" class="btn" id="shareSummaryBtn">أرسلوا الملخص</button>
+            <button type="button" class="btn ghost" id="cardBackupBtn">💾 حفظ نسخة</button>
+          </div>
+          <a class="focus-link" href="../focus/">🌿 وعندنا دفتر التركيز، مجاني برضه ←</a>
+        </div>
+        <div class="page-footer"><span>© جميع حقوق النشر محفوظة — زاهي | تفاصيل تزهو بك</span></div>
+      </section>
+    </div>
+
+    <div class="join" id="joinCard" hidden>
+      <div class="join-row">
+        <strong>🌙 تبغون نعلمكم إذا نزل دفتر جديد؟</strong>
+        <div class="join-buttons">
+          <button type="button" class="btn small wa" id="joinWa">💬 واتساب</button>
+          <button type="button" class="btn small ghost" id="joinEmailToggle">✉️ إيميل</button>
+        </div>
+      </div>
+      <form class="inline-form" id="joinForm" hidden novalidate>
+        <input type="email" id="joinEmail" dir="ltr" inputmode="email" autocomplete="email" aria-label="الإيميل" placeholder="name@example.com">
+        <button type="submit" class="btn small gold" id="joinSubmit">اشتركوا</button>
+      </form>
+    </div>
+  </main>
+
+  <nav class="navdock" aria-label="التنقل بين الصفحات">
+    <div class="nav-inner">
+      <button type="button" class="btn ghost nav-btn" id="prevBtn">→ الصفحة السابقة</button>
+      <span class="nav-count" id="navCount">١ من ١٢</span>
+      <button type="button" class="btn gold nav-btn" id="nextBtn">الصفحة التالية ←</button>
+    </div>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+(function () {
+  "use strict";
+  const STORAGE_KEY = "zahi_night_state_v1";
+  const PRODUCT = "ليلة تحت النجوم";
+  const SITE = "https://zahibox.github.io/night/";
+  const LAST = 11;
+  const $ = function (id) { return document.getElementById(id); };
+
+  const PAGE_NAMES = ["الغلاف", "سماء ليلتنا", "تحدي جو الليلة", "ايش نسوي الليلة؟", "تفاصيل الفعالية", "مفاجأة الليلة", "صيد النجوم", "صفحة جلستنا", "صورة الليلة", "ذكريات ليلتنا", "الأفضل في الليلة", "بطاقة ليلتنا"];
+
+  const weatherOptions = [
+    { id: "clear", icon: "🌌", name: "سماء صافية", desc: "جو رايق وواضح", task: "اختاروا فعالية هادية، أو تأملوا النجوم دقيقة كاملة بدون جوالات." },
+    { id: "cloud", icon: "☁️", name: "غيوم", desc: "جو غامض وفضولي", task: "كل واحد يسأل سؤال خفيف، ويجاوب عليه اللي جالس جنبه." },
+    { id: "wind", icon: "💨", name: "رياح", desc: "جو حماسي ومفاجئ", task: "تحدي سريع ٣٠ ثانية: غيّروا الفعالية أو أضيفوا لها حركة." },
+    { id: "cold", icon: "🧣", name: "برد", desc: "جو دافي وملموم", task: "جهزوا مشروب دافي وبطانيات، واختاروا حكاية مريحة." },
+    { id: "rain", icon: "🌧️", name: "مطر", desc: "جو شاعري وممتع", task: "ابدأوا قصة جماعية، وكل واحد يضيف جملة وحدة بس." }
+  ];
+
+  const activities = [
+    { id: "drink", icon: "☕", name: "تذوق مشروب", cat: "food", mins: 15, people: "٢ أو أكثر", needs: "مشروبات مختلفة وأكواب صغيرة", idea: "ذوقوا المشروبات وأنتم مغمضين، وخمّنوا النكهة.", steps: ["جهزوا ٣ مشروبات صغيرة.", "كل واحد يذوق بدوره وهو مغمض.", "صوّتوا لأفضل مشروب."] },
+    { id: "story", icon: "📖", name: "حكاية جماعية", cat: "none", mins: 10, people: "٣ أو أكثر", needs: "ما تحتاج أدوات", idea: "ابنوا حكاية وحدة، جملة بعد جملة.", steps: ["ابدأوا بجملة عن ليلة غريبة.", "كل واحد يضيف جملة.", "اختموها بنهاية محد يتوقعها."] },
+    { id: "photo", icon: "📷", name: "تحدي الصور", cat: "tools", mins: 15, people: "أي عدد", needs: "جوال أو كاميرا", idea: "صوّروا ٣ أشياء تمثل هذي الليلة.", steps: ["اختاروا موضوع للصور.", "صوّروا خلال ٥ دقايق.", "اعرضوا الصور وصوّتوا للأجمل."] },
+    { id: "puzzle", icon: "🧩", name: "لغز النجوم", cat: "none", mins: 10, people: "٢ أو أكثر", needs: "ما تحتاج أدوات", idea: "سووا لغز عن شي في المكان، والباقي يخمّنون.", steps: ["اختاروا شي بدون ما تقولون اسمه.", "أعطوا ٣ تلميحات.", "أول واحد يخمّن يختار اللغز اللي بعده."] },
+    { id: "lantern", icon: "🏮", name: "زيّنوا الفانوس", cat: "tools", mins: 20, people: "٢ أو أكثر", needs: "فانوس أو مرطبان، إضاءة LED، ملصقات وورق", idea: "زيّنوا فانوس صغير يصير جزء من جلستكم.", steps: ["اختاروا شكل أو لون.", "الصقوا الورق والملصقات حول الفانوس.", "حطوا إضاءة LED بس، بدون شمع، وورّونا النتيجة."] },
+    { id: "who", icon: "❓", name: "من أنا؟", cat: "tools", mins: 15, people: "٣ أو أكثر", needs: "قصاصات ورق وقلم", idea: "خمّنوا الشخصية المكتوبة على الورقة.", steps: ["اكتبوا اسم لكل لاعب.", "كل واحد يحط ورقته على جبهته بدون ما يقراها.", "اسألوا أسئلة جوابها نعم أو لا."] },
+    { id: "lightdraw", icon: "✨", name: "ارسموا بالضوء", cat: "tools", mins: 10, people: "٢ أو أكثر", needs: "جوال فيه تصوير ليلي، ومصباح صغير", idea: "حرّكوا الضوء والكاميرا تصوّر، وتطلع لكم رسمة مضيئة.", steps: ["ثبتوا الجوال على شي ثابت.", "اختاروا وضع التصوير الليلي.", "ارسموا شكل بسيط بالمصباح."] },
+    { id: "camp", icon: "⛺", name: "بناء المخيم", cat: "tools", mins: 20, people: "٢ أو أكثر", needs: "بطانية، مخدات، مشابك", idea: "ابنوا ركن صغير ومريح للجلسة.", steps: ["اختاروا زاوية مناسبة.", "ثبتوا البطانية بالمشابك.", "حطوا المخدات والإضاءة."] },
+    { id: "quiz", icon: "🧠", name: "مسابقة معلومات", cat: "none", mins: 12, people: "٢ أو أكثر", needs: "ما تحتاج أدوات", idea: "أسئلة قصيرة عن الفضاء والطبيعة وذكرياتكم.", steps: ["اختاروا موضوع.", "كل لاعب يسأل سؤال.", "نقطة لكل جواب صح."] },
+    { id: "song", icon: "🎵", name: "خمّنوا اللحن", cat: "none", mins: 8, people: "٢ أو أكثر", needs: "ما تحتاج أدوات", idea: "واحد يهمهم لحن معروف، والباقي يخمّنون.", steps: ["اختاروا لحن بدون كلمات.", "همهموه ١٠ ثواني.", "أول واحد يعرفه ياخذ نقطة."] },
+    { id: "cups", icon: "🥤", name: "تزيين الأكواب", cat: "tools", mins: 15, people: "٢ أو أكثر", needs: "أكواب ورق وأقلام", idea: "صمموا كوب عليه رمز أو اسم من ذكرياتكم.", steps: ["وزعوا الأكواب والأقلام.", "ارسموا رمز يمثل الليلة.", "اعرضوا التصاميم وصوّتوا للأجمل."] },
+    { id: "notes", icon: "💌", name: "رسايل بيننا", cat: "tools", mins: 12, people: "٣ أو أكثر", needs: "قصاصات ورق وقلم", idea: "اكتبوا لبعض كلام حلو أو أمنيات قصيرة.", steps: ["اكتبوا اسم كل واحد على ورقة.", "مرروا الأوراق، وكل واحد يكتب أمنية.", "اقروا اللي تبغون بصوت عالي."] },
+    { id: "table", icon: "🍓", name: "سفرة ليلتنا", cat: "food", mins: 15, people: "٢ أو أكثر", needs: "أكل خفيف ومشروبات", idea: "رتبوا صينية ضيافة بألوان السماء.", steps: ["اختاروا ٣ ألوان.", "رتبوا الأكل حسب اللون.", "صوّروا السفرة قبل ما تبدأون."] },
+    { id: "gift", icon: "🎁", name: "تبادل الهدايا", cat: "tools", mins: 10, people: "٢ أو أكثر", needs: "أشياء بسيطة من الموجود، أو رسايل", idea: "كل واحد يعطي غيره شي رمزي أو كلمة حلوة.", steps: ["اختاروا هدية رمزية من الموجود.", "قولوا ليش اخترتوها.", "قدموها بالدور."] },
+    { id: "findstar", icon: "⭐", name: "دوّروا على نجمة", cat: "none", mins: 8, people: "٢ أو أكثر", needs: "ما تحتاج أدوات", idea: "دوّروا أشكال في السماء، أو اخترعوا مجموعة نجوم لكم.", steps: ["تأملوا السماء أو صورة لها.", "وصّلوا ٣ نقاط بخيالكم.", "سمّوها، وقولوا قصتها."] },
+    { id: "jar", icon: "🫙", name: "صندوق الأسئلة", cat: "tools", mins: 12, people: "٢ أو أكثر", needs: "علبة وقصاصات ورق", idea: "اسحبوا سؤال لطيف، وجاوبوا عليه باختصار.", steps: ["اكتبوا أسئلة خفيفة على الورق.", "حطوها في العلبة.", "كل واحد يسحب سؤال ويجاوب."] },
+    { id: "future", icon: "🕰️", name: "رسالة للمستقبل", cat: "tools", mins: 10, people: "أي عدد", needs: "ورقة وقلم", idea: "اكتبوا رسالة قصيرة تذكركم بهذي الليلة.", steps: ["اكتبوا التاريخ والمكان.", "اكتبوا أمنية أو ذكرى.", "احتفظوا بها واقروها بعد سنة."] },
+    { id: "cookies", icon: "🍪", name: "سووا كوكيز", cat: "food", mins: 25, people: "٢ أو أكثر", needs: "عجينة جاهزة، صينية، فرن", idea: "شكّلوا كوكيز بسيط وكلوه وهو دافي.", steps: ["شكّلوا العجينة نجوم.", "اخبزوها، وإذا معكم أطفال يكون معهم شخص كبير.", "زيّنوها بعد ما تبرد."] }
+  ];
+
+
+  const filters = [["all", "الكل"], ["none", "بدون أدوات"], ["tools", "أدوات بسيطة"], ["food", "أكل وشرب"]];
+  const groupPrompts = {
+    camera: "📷 خذوا صورة جماعية بوقفة تمثل اسم الليلة.",
+    song: "🎵 همهموا لحن ١٠ ثواني، والباقي يخمّنون.",
+    scene: "🎬 مثّلوا وصول رائد فضاء لمخيمكم في ١٠ ثواني.",
+    gift: "🎁 أعطوا واحد منكم نقطة زيادة، أو اختاروا له فعالية لطيفة."
+  };
+  const memoryIdeas = ["أكثر ضحكة", "أجمل منظر", "مفاجأة ما توقعناها", "جملة ما ننساها"];
+
+  // ---------- helpers ----------
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function toArabicNum(v) { return String(v).replace(/[0-9]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[d]; }); }
+  function localDate() { // local day, not UTC: after midnight in Riyadh it must be the new day
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+  function niceDate(s) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+    if (!m) return "";
+    return new Intl.DateTimeFormat("ar-SA-u-ca-gregory-nu-arab", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date(+m[1], m[2] - 1, +m[3]));
+  }
+  function clock(sec) { return toArabicNum(String(Math.floor(sec / 60)).padStart(2, "0") + ":" + String(sec % 60).padStart(2, "0")); }
+  function shuffle(a) {
+    a = a.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function activityById(id) { return activities.find(function (a) { return a.id === id; }); }
+
+  // ---------- state ----------
+  function freshState() {
+    return {
+      page: 0, date: localDate(), time: "", place: "", participants: "",
+      weather: "", acceptedWeather: "", selectedActivities: [], activeActivity: "",
+      food: "", drink: "", bring: "", sketchData: "",
+      photoCaption: "ليلة تحت النجوم ✦", photoData: "", stickers: [],
+      memories: [], bestMemory: "", votes: {}, score: 0, scores: [], timer: null, showNames: false
+    };
+  }
+  function cleanState(raw) { // storage and backup files are untrusted: keep only the right shapes
+    const s = freshState();
+    Object.keys(s).forEach(function (k) {
+      const v = raw[k];
+      if (typeof s[k] === "string" && typeof v === "string") s[k] = v;
+      if (typeof s[k] === "number" && isFinite(v)) s[k] = Number(v);
+    });
+    s.page = Math.max(0, Math.min(LAST, Math.floor(s.page)));
+    s.showNames = raw.showNames === true;
+    if (!s.place && typeof raw.planPlace === "string") s.place = raw.planPlace;
+    if (!s.time && typeof raw.planTime === "string") s.time = raw.planTime;
+    const arr = function (v) { return Array.isArray(v) ? v : []; };
+    s.selectedActivities = arr(raw.selectedActivities).filter(function (id, i, a) { return activityById(id) && a.indexOf(id) === i; });
+    if (!activityById(s.activeActivity)) s.activeActivity = "";
+    s.stickers = arr(raw.stickers).filter(function (x) { return x && typeof x.icon === "string" && isFinite(x.x) && isFinite(x.y); })
+      .map(function (x) { return { icon: x.icon.slice(0, 8), x: Number(x.x), y: Number(x.y) }; });
+    s.memories = arr(raw.memories).filter(function (m) { return m && typeof m.title === "string"; })
+      .map(function (m) { return { title: m.title, detail: typeof m.detail === "string" ? m.detail : "" }; });
+    if (!s.memories[s.bestMemory]) s.bestMemory = s.memories.length ? "0" : "";
+    s.scores = arr(raw.scores).filter(function (x) { return x && typeof x.name === "string" && isFinite(x.score); })
+      .map(function (x) { return { name: x.name, score: Number(x.score) }; });
+    if (raw.votes && typeof raw.votes === "object") Object.keys(raw.votes).forEach(function (k) {
+      const v = raw.votes[k] || {};
+      s.votes[k] = { like: Math.max(0, Number(v.like) || 0), heart: Math.max(0, Number(v.heart) || 0) };
+    });
+    if (!/^data:image\//.test(s.photoData)) s.photoData = "";
+    if (!/^data:image\//.test(s.sketchData)) s.sketchData = "";
+    const t = raw.timer;
+    if (t && activityById(t.id) && isFinite(t.endsAt)) s.timer = { id: t.id, endsAt: Number(t.endsAt) };
+    return s;
+  }
+  function hasContent(s) {
+    return Boolean(s.time || s.place || s.participants || s.weather || s.selectedActivities.length || s.food || s.drink || s.bring || s.sketchData || s.photoData || s.memories.length || s.score);
+  }
+  function loadState() {
+    let raw = {};
+    try { raw = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) {}
+    const s = cleanState(raw);
+    if (!hasContent(s)) s.date = localDate(); // opened earlier but never used: start from today
+    return s;
+  }
+
+  let state = loadState();
+  let currentFilter = "all";
+  let deck = [], drawn = [], revealed = {};
+  let penColor = "#7a1f2b";
+  let gameTimer = null, gameSpawner = null, gameEndsAt = 0, gameActive = false, pendingScore = null;
+  let activityTicker = null;
+  let installEvent = null, toastTimer = null;
+  let storyBlob = null, storyRun = 0;
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    catch (e) { showToast("ما قدرنا نحفظ، مساحة المتصفح ممتلئة. احفظوا نسخة الآن."); }
+  }
+  function showToast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2800);
+  }
+
+  // Phones get the share sheet (save to Photos, story, WhatsApp); computers get a download.
+  async function shareOrSave(blob, name, title) {
+    const file = new File([blob], name, { type: blob.type });
+    if (window.matchMedia("(pointer: coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+      try { await navigator.share({ files: [file], title: title }); return true; }
+      catch (e) { if (e.name === "AbortError") return false; }
+    }
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    return true;
+  }
+  function canvasBlob(cv, type, q) { return new Promise(function (ok) { cv.toBlob(ok, type || "image/png", q); }); }
+  function loadImage(src) {
+    return new Promise(function (ok) { const im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { ok(null); }; im.src = src; });
+  }
+
+  // ---------- navigation ----------
+  function updateNav() {
+    const n = state.page, label = toArabicNum(n + 1) + " من ١٢";
+    $("pageLabel").textContent = PAGE_NAMES[n];
+    $("pageNumber").textContent = label;
+    $("navCount").textContent = label;
+    $("progressBar").style.width = (((n + 1) / 12) * 100) + "%";
+    $("prevBtn").disabled = n === 0;
+    $("nextBtn").textContent = n === LAST ? "رجوع للغلاف ↺" : "الصفحة التالية ←";
+  }
+  function goTo(n) {
+    n = Math.max(0, Math.min(LAST, Number(n) || 0));
+    if (n !== 6 && gameActive) resetGame();
+    document.querySelectorAll(".page").forEach(function (p) { p.classList.toggle("active", Number(p.dataset.page) === n); });
+    state.page = n;
+    saveState();
+    updateNav();
+    if (n === 4) renderActivityDetail();
+    if (n === 6) renderScores();
+    if (n === 7) requestAnimationFrame(renderSketch);
+    if (n === 8) renderPhoto();
+    if (n === 9) renderMemories();
+    if (n === 10) renderVotes();
+    if (n === 11) renderStory();
+    renderJoin();
+    refreshBackupNotice();
+    window.scrollTo(0, 0);
+  }
+  function bindFields() {
+    document.querySelectorAll("[data-field]").forEach(function (el) {
+      const k = el.dataset.field;
+      el.value = state[k] || "";
+      el.oninput = function () {
+        state[k] = el.value;
+        saveState();
+        if (k === "photoCaption") $("photoCaption").textContent = el.value || "ليلة تحت النجوم ✦";
+      };
+    });
+  }
+
+  // ---------- weather ----------
+  function chooseWeather(id) { state.weather = id; saveState(); renderWeather(); }
+  function renderWeather() {
+    const root = $("weatherGrid");
+    root.innerHTML = weatherOptions.map(function (w) {
+      const on = state.weather === w.id;
+      return '<button type="button" class="weather-card' + (on ? " selected" : "") + '" data-weather="' + w.id + '" aria-pressed="' + on + '">' +
+        '<span class="wicon">' + w.icon + "</span><strong>" + w.name + (state.acceptedWeather === w.id ? ' <em class="ok-tag">✓ جو ليلتنا</em>' : "") + "</strong>" +
+        '<span class="muted">' + w.desc + "</span></button>";
+    }).join("");
+    root.querySelectorAll("[data-weather]").forEach(function (b) { b.onclick = function () { chooseWeather(b.dataset.weather); }; });
+    const w = weatherOptions.find(function (x) { return x.id === state.weather; });
+    $("weatherResult").innerHTML = w ? "<strong>" + w.icon + " " + w.name + "</strong><br>" + w.task : "اختاروا جو من البطاقات، وتطلع لكم مهمته هنا.";
+  }
+
+  // ---------- activities ----------
+  function renderFilters() {
+    const root = $("activityFilters");
+    root.innerHTML = filters.map(function (f) {
+      return '<button type="button" class="chip' + (currentFilter === f[0] ? " active" : "") + '" data-filter="' + f[0] + '">' + f[1] + "</button>";
+    }).join("");
+    root.querySelectorAll("[data-filter]").forEach(function (b) {
+      b.onclick = function () { currentFilter = b.dataset.filter; renderFilters(); renderActivities(); };
+    });
+  }
+  function addActivity(id) {
+    if (!state.selectedActivities.includes(id)) state.selectedActivities.push(id);
+    state.activeActivity = id;
+    saveState();
+    renderActivities();
+  }
+  function renderActivities() {
+    const root = $("activityGrid");
+    root.innerHTML = activities.filter(function (a) { return currentFilter === "all" || a.cat === currentFilter; }).map(function (a) {
+      const on = state.selectedActivities.includes(a.id);
+      return '<button type="button" class="activity-card' + (on ? " selected" : "") + '" data-activity="' + a.id + '" aria-pressed="' + on + '">' +
+        '<span class="aicon">' + a.icon + "</span><b>" + a.name + "</b><small>" + toArabicNum(a.mins) + " د</small></button>";
+    }).join("");
+    root.querySelectorAll("[data-activity]").forEach(function (b) {
+      b.onclick = function () {
+        const id = b.dataset.activity;
+        if (state.selectedActivities.includes(id)) {
+          state.selectedActivities = state.selectedActivities.filter(function (x) { return x !== id; });
+          if (state.activeActivity === id) state.activeActivity = state.selectedActivities[state.selectedActivities.length - 1] || "";
+          saveState();
+          renderActivities();
+        } else addActivity(id);
+      };
+    });
+    $("selectedCount").textContent = toArabicNum(state.selectedActivities.length);
+  }
+  function currentActivity() { return activityById(state.activeActivity) || activityById(state.selectedActivities[0]); }
+  function renderActivityDetail() {
+    const a = currentActivity();
+    const tabs = state.selectedActivities.map(activityById);
+    $("activityTabs").innerHTML = tabs.length > 1 ? tabs.map(function (x) {
+      return '<button type="button" class="chip' + (a && x.id === a.id ? " active" : "") + '" data-tab="' + x.id + '">' + x.icon + " " + x.name + "</button>";
+    }).join("") : "";
+    $("activityTabs").querySelectorAll("[data-tab]").forEach(function (b) {
+      b.onclick = function () { state.activeActivity = b.dataset.tab; saveState(); renderActivityDetail(); };
+    });
+    $("startActivityBtn").hidden = !a;
+    $("activityDetail").innerHTML = a ?
+      '<div class="activity-hero"><span class="big-icon">' + a.icon + '</span><div><p class="eyebrow">فعالية الليلة</p><h2>' + a.name + "</h2></div></div>" +
+      '<div class="meta-pills"><span class="meta-pill">◷ ' + toArabicNum(a.mins) + ' دقيقة</span><span class="meta-pill">👥 ' + a.people + "</span></div>" +
+      "<p><b>فكرتها:</b> " + a.idea + "</p><p><b>الأدوات:</b> " + a.needs + "</p><b>الخطوات</b><ol>" +
+      a.steps.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol>"
+      : '<p class="empty">ما اخترتوا فعالية إلى الآن. ارجعوا لصفحة «ايش نسوي الليلة؟» أو اسحبوا بطاقة مفاجأة.</p>';
+    renderTimer();
+  }
+  function renderTimer() { // based on the end time, so it stays right if the phone locks or the page reloads
+    const t = state.timer, box = $("activityTimerBox");
+    clearInterval(activityTicker); activityTicker = null;
+    $("startActivityBtn").textContent = t ? "ابدأوا المؤقت من جديد" : "ابدأوا المؤقت";
+    $("stopActivityBtn").hidden = !t;
+    box.hidden = !t;
+    if (!t) return;
+    const a = activityById(t.id);
+    const tick = function () {
+      const left = Math.ceil((t.endsAt - Date.now()) / 1000);
+      if (left > 0) { box.innerHTML = a.icon + " " + a.name + " — باقي <strong>" + clock(left) + "</strong>"; return; }
+      state.timer = null;
+      saveState();
+      renderTimer();
+      box.hidden = false;
+      box.textContent = "خلص وقت «" + a.name + "»! كيف كانت؟ ✦";
+      if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      showToast("خلص وقت «" + a.name + "» ✦");
+    };
+    activityTicker = setInterval(tick, 500);
+    tick();
+  }
+
+  // ---------- surprise cards ----------
+  function dealCards() {
+    if (deck.length < 3) deck = shuffle(activities.map(function (a) { return a.id; }).filter(function (id) { return !deck.includes(id) && !drawn.includes(id); })).concat(deck);
+    drawn = deck.splice(-3);
+    revealed = {};
+    renderDrawCards();
+  }
+  function renderDrawCards() {
+    const root = $("drawGrid");
+    root.innerHTML = drawn.map(function (id) {
+      const a = activityById(id);
+      if (!revealed[id]) return '<button type="button" class="draw-card" data-reveal="' + id + '"><span class="draw-icon">✦</span><strong>بطاقة مفاجأة</strong><small>اضغطوا واكشفوها</small></button>';
+      const added = state.selectedActivities.includes(id);
+      return '<div class="draw-card revealed"><span class="draw-icon">' + a.icon + "</span><strong>" + a.name + "</strong><small>" + toArabicNum(a.mins) + " دقيقة · " + a.people + "</small>" +
+        '<button type="button" class="btn small gold" data-add-draw="' + id + '"' + (added ? " disabled" : "") + ">" + (added ? "انضافت ✓" : "أضيفوها لليلة") + "</button></div>";
+    }).join("");
+    root.querySelectorAll("[data-reveal]").forEach(function (b) { b.onclick = function () { revealed[b.dataset.reveal] = true; renderDrawCards(); }; });
+    root.querySelectorAll("[data-add-draw]").forEach(function (b) {
+      b.onclick = function () { addActivity(b.dataset.addDraw); renderDrawCards(); showToast("انضافت المفاجأة لليلتكم ✦"); };
+    });
+  }
+
+  // ---------- star hunt ----------
+  function stopGameTimers() { clearInterval(gameTimer); clearInterval(gameSpawner); gameTimer = gameSpawner = null; gameActive = false; }
+  function resetGame() {
+    stopGameTimers();
+    $("gameTime").textContent = clock(45);
+    $("gameScore").textContent = "٠";
+    $("gameBoard").innerHTML = "";
+    $("gameStartBtn").disabled = false;
+  }
+  function startGame() {
+    resetGame();
+    pendingScore = null;
+    renderScores();
+    let score = 0;
+    gameActive = true;
+    gameEndsAt = Date.now() + 45000;
+    $("gameStartBtn").disabled = true;
+    gameTimer = setInterval(function () {
+      const left = Math.max(0, Math.ceil((gameEndsAt - Date.now()) / 1000));
+      $("gameTime").textContent = clock(left);
+      if (left) return;
+      stopGameTimers();
+      $("gameBoard").innerHTML = "";
+      $("gameStartBtn").disabled = false;
+      state.score = Math.max(state.score, score);
+      pendingScore = score;
+      saveState();
+      renderScores();
+      $("scoreForm").scrollIntoView({ block: "center" });
+      showToast("خلص الوقت! " + toArabicNum(score) + " نجمة ⭐");
+    }, 250);
+    gameSpawner = setInterval(function () {
+      const s = document.createElement("button");
+      s.type = "button"; s.className = "game-star"; s.textContent = "⭐";
+      s.setAttribute("aria-label", "نجمة");
+      s.style.left = (Math.random() * 80 + 3) + "%";
+      s.style.top = (Math.random() * 74 + 4) + "%";
+      s.onpointerdown = s.onclick = function () {
+        if (!gameActive || !s.isConnected) return;
+        score += 1;
+        $("gameScore").textContent = toArabicNum(score);
+        s.remove();
+      };
+      $("gameBoard").appendChild(s);
+      setTimeout(function () { s.remove(); }, 2000);
+    }, 650);
+  }
+  function playerNames() {
+    return state.participants.split(/[،,\n]/).map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 12);
+  }
+  function saveScore(name) {
+    name = String(name || "").trim().slice(0, 24);
+    if (!name) { showToast("اكتبوا اسم اللاعب أول."); return; }
+    const old = state.scores.find(function (x) { return x.name === name; });
+    if (old) old.score = Math.max(old.score, pendingScore); else state.scores.push({ name: name, score: pendingScore });
+    state.scores.sort(function (a, b) { return b.score - a.score; });
+    pendingScore = null;
+    $("scoreName").value = "";
+    saveState();
+    renderScores();
+    showToast("انحفظت النتيجة. مين بعده؟ ⭐");
+  }
+  function renderScores() {
+    $("scoreForm").hidden = pendingScore === null;
+    if (pendingScore !== null) {
+      $("scoreAsk").textContent = toArabicNum(pendingScore) + " نجمة ⭐ مين اللي لعب؟";
+      $("scoreNames").innerHTML = playerNames().map(function (n) { return '<button type="button" class="chip" data-player="' + esc(n) + '">' + esc(n) + "</button>"; }).join("");
+      $("scoreNames").querySelectorAll("[data-player]").forEach(function (b) { b.onclick = function () { saveScore(b.dataset.player); }; });
+    }
+    $("scoreBoard").hidden = !state.scores.length;
+    $("scoreList").innerHTML = state.scores.map(function (x, i) {
+      return "<li><span>" + (["🥇", "🥈", "🥉"][i] || toArabicNum(i + 1)) + " " + esc(x.name) + "</span><b>" + toArabicNum(x.score) + " ⭐</b></li>";
+    }).join("");
+  }
+
+  // ---------- sketch ----------
+  function renderSketch() {
+    const canvas = $("sketchCanvas"), rect = canvas.getBoundingClientRect();
+    if (!rect.width) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), w = rect.width, h = rect.height;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = "#fffef9";
+    ctx.fillRect(0, 0, w, h);
+    if (state.sketchData) loadImage(state.sketchData).then(function (im) {
+      if (!im) return;
+      const k = Math.min(w / im.width, h / im.height); // keep proportions if the screen size changed
+      ctx.drawImage(im, (w - im.width * k) / 2, (h - im.height * k) / 2, im.width * k, im.height * k);
+    });
+    let last = null;
+    const pt = function (e) { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+    const line = function (p) {
+      ctx.strokeStyle = penColor; ctx.lineWidth = 3; ctx.lineCap = ctx.lineJoin = "round";
+      ctx.beginPath(); ctx.moveTo(last.x, last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      last = p;
+    };
+    canvas.onpointerdown = function (e) { canvas.setPointerCapture(e.pointerId); last = pt(e); line(last); };
+    canvas.onpointermove = function (e) { if (last) line(pt(e)); };
+    canvas.onpointerup = canvas.onpointercancel = function () {
+      if (!last) return;
+      last = null;
+      state.sketchData = canvas.toDataURL("image/png");
+      saveState();
+    };
+  }
+
+  // ---------- photo ----------
+  function renderPhoto() {
+    const img = $("nightPhoto");
+    img.hidden = !state.photoData;
+    if (state.photoData) img.src = state.photoData; else img.removeAttribute("src");
+    $("photoHint").hidden = Boolean(state.photoData);
+    $("photoPick").textContent = state.photoData ? "📷 غيّروا الصورة" : "📷 اختاروا صورة";
+    $("photoCaption").textContent = state.photoCaption || "ليلة تحت النجوم ✦";
+    renderStickers();
+  }
+  function renderStickers() {
+    const stage = $("photoStage");
+    stage.querySelectorAll(".photo-sticker").forEach(function (e) { e.remove(); });
+    state.stickers.forEach(function (s) {
+      const el = document.createElement("span");
+      el.className = "photo-sticker";
+      el.textContent = s.icon;
+      el.style.left = s.x + "%";
+      el.style.top = s.y + "%";
+      stage.appendChild(el);
+      el.onpointerdown = function (e) {
+        e.preventDefault();
+        el.setPointerCapture(e.pointerId);
+        const r = stage.getBoundingClientRect();
+        el.onpointermove = function (ev) {
+          s.x = Math.max(0, Math.min(89, ((ev.clientX - r.left) / r.width) * 100 - 5));
+          s.y = Math.max(0, Math.min(90, ((ev.clientY - r.top) / r.height) * 100 - 4));
+          el.style.left = s.x + "%";
+          el.style.top = s.y + "%";
+        };
+        el.onpointerup = el.onpointercancel = function () { el.onpointermove = null; saveState(); };
+      };
+    });
+  }
+
+  // ---------- canvas drawing (photo export + story card) ----------
+  const FONT = "Tajawal, system-ui, sans-serif";
+  function roundRect(c, x, y, w, h, r) {
+    c.beginPath(); c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+  }
+  function fitText(c, text, x, y, maxW, size, weight, maxLines) {
+    text = String(text).replace(/\s+/g, " ").trim();
+    maxLines = maxLines || 1;
+    const set = function (s) { c.font = weight + " " + s + "px " + FONT; };
+    let s = size;
+    set(s);
+    while (s > size * 0.75 && c.measureText(text).width > maxW * maxLines * 0.95) { s -= 1; set(s); }
+    const lines = [];
+    let cur = "";
+    text.split(" ").forEach(function (w) {
+      const next = cur ? cur + " " + w : w;
+      if (cur && c.measureText(next).width > maxW) { lines.push(cur); cur = w; } else cur = next;
+    });
+    lines.push(cur);
+    let out = lines.slice(0, maxLines);
+    if (lines.length > maxLines) out[maxLines - 1] += "…";
+    out = out.map(function (l) {
+      if (c.measureText(l).width <= maxW) return l;
+      const ch = Array.from(l.replace(/…$/, ""));
+      while (ch.length && c.measureText(ch.join("") + "…").width > maxW) ch.pop();
+      return ch.join("") + "…";
+    });
+    const top = y - ((out.length - 1) * s * 1.25) / 2;
+    out.forEach(function (l, i) { c.fillText(l, x, top + i * s * 1.25); });
+  }
+  function drawPhoto(c, im, x, y, w, h) { // same 4:5 framing as the on-screen photo: crop, never stretch
+    const k = Math.max(w / im.width, h / im.height), sw = w / k, sh = h / k;
+    c.drawImage(im, (im.width - sw) / 2, (im.height - sh) / 2, sw, sh, x, y, w, h);
+    c.save();
+    c.direction = "ltr"; c.textAlign = "left"; c.textBaseline = "top"; c.fillStyle = "#000";
+    c.font = Math.round(w * 0.1) + "px " + FONT;
+    state.stickers.forEach(function (s) { c.fillText(s.icon, x + (s.x / 100) * w, y + (s.y / 100) * h); });
+    c.restore();
+    const cap = state.photoCaption.trim();
+    if (cap) {
+      const bh = w * 0.115, by = y + h - bh - w * 0.045;
+      c.font = "800 " + Math.round(w * 0.048) + "px " + FONT;
+      const bw = Math.min(w * 0.92, c.measureText(cap).width + w * 0.1);
+      c.fillStyle = "rgba(16,26,54,.74)";
+      roundRect(c, x + (w - bw) / 2, by, bw, bh, bh * 0.35); c.fill();
+      c.fillStyle = "#fff3d0";
+      fitText(c, cap, x + w / 2, by + bh / 2, bw - w * 0.06, Math.round(w * 0.048), 800);
+    }
+  }
+  function newCanvas(w, h) {
+    const cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    const c = cv.getContext("2d");
+    c.direction = "rtl"; c.textAlign = "center"; c.textBaseline = "middle";
+    return { cv: cv, c: c };
+  }
+  async function fontsReady() {
+    try {
+      await Promise.race([
+        Promise.all(["500", "700", "800"].map(function (w) { return document.fonts.load(w + " 40px Tajawal", "ليلة"); })),
+        new Promise(function (r) { setTimeout(r, 2500); })
+      ]);
+    } catch (e) {}
+  }
+
+  function votesOf(key) { const v = state.votes[key]; return v ? v.like + v.heart : 0; }
+  function nightRows() { // only what really happened tonight
+    const rows = [];
+    const w = weatherOptions.find(function (x) { return x.id === (state.acceptedWeather || state.weather); });
+    if (w) rows.push(["جو الليلة", w.icon + " " + w.name]);
+    const acts = state.selectedActivities.map(activityById);
+    const top = acts.slice().sort(function (a, b) { return votesOf("act_" + b.id) - votesOf("act_" + a.id); })[0];
+    if (acts.length > 1 && votesOf("act_" + top.id)) rows.push(["الأفضل بتصويتنا", top.icon + " " + top.name]);
+    else if (acts.length) rows.push([acts.length > 1 ? "فعاليات ليلتنا" : "فعالية ليلتنا", acts.map(function (a) { return a.icon + " " + a.name; }).join("، ")]);
+    const best = state.memories[state.bestMemory];
+    if (best) rows.push(["أجمل ذكرى", best.title]);
+    const champ = state.scores[0];
+    if (champ && state.showNames) rows.push(["بطل النجوم", "🏆 " + champ.name + " · " + toArabicNum(champ.score) + " ⭐"]);
+    else if (champ || state.score) rows.push(["صيد النجوم", toArabicNum(Math.max(champ ? champ.score : 0, state.score)) + " ⭐"]);
+    return rows;
+  }
+  async function drawStory() {
+    await fontsReady();
+    const photo = state.photoData ? await loadImage(state.photoData) : null;
+    const W = 1080, H = 1920, o = newCanvas(W, H), c = o.c;
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, "#0a1634"); g.addColorStop(0.6, "#1c2f57"); g.addColorStop(1, "#4b4250");
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    for (let i = 0; i < 130; i++) { // fixed scatter, same sky every time
+      const x = (i * 397 + 61) % W, y = (i * 733 + 127) % 1650;
+      c.globalAlpha = 0.25 + (i % 6) * 0.11;
+      c.fillStyle = i % 4 ? "#fff" : "#f5d88f";
+      c.beginPath(); c.arc(x, y, 1.4 + (i % 4) * 0.8, 0, 7); c.fill();
+    }
+    c.globalAlpha = 1;
+    c.save(); c.shadowColor = "rgba(255,223,141,.7)"; c.shadowBlur = 70; c.fillStyle = "#f8e8bd";
+    c.beginPath(); c.arc(150, 150, 56, 0, 7); c.fill(); c.restore();
+    [["#263957", 1660, 60], ["#172441", 1735, 45], ["#0a142b", 1815, 30]].forEach(function (l, i) {
+      c.fillStyle = l[0]; c.beginPath(); c.moveTo(0, H); c.lineTo(0, l[1]);
+      for (let x = 0; x <= W; x += 20) c.lineTo(x, l[1] + Math.sin(x / 170 + i * 2) * l[2]);
+      c.lineTo(W, H); c.fill();
+    });
+
+    c.fillStyle = "#f0d89b"; fitText(c, PRODUCT, W / 2, 320, 900, 100, 800);
+    c.fillStyle = "#f5e8c9";
+    fitText(c, [niceDate(state.date), state.place].filter(Boolean).join(" · "), W / 2, 412, 900, 40, 500);
+    let y = 465;
+    if (state.showNames && playerNames().length) { c.fillStyle = "#d8b66d"; fitText(c, "مع " + playerNames().join("، "), W / 2, y + 10, 900, 38, 700); y += 60; }
+
+    const rows = nightRows();
+    const cell = function (r, x, yy, w, h) {
+      c.fillStyle = "#fffaf0"; roundRect(c, x, yy, w, h, 28); c.fill();
+      c.strokeStyle = "#d5b468"; c.lineWidth = 3; c.stroke();
+      const big = h > 150;
+      c.fillStyle = "#7e5d29"; fitText(c, r[0], x + w / 2, yy + (big ? 46 : 36), w - 40, big ? 34 : 27, 700);
+      c.fillStyle = "#1f2f4d"; fitText(c, r[1], x + w / 2, yy + h / 2 + (big ? 28 : 20), w - 44, big ? 50 : 38, 800, big ? 2 : 1);
+    };
+    if (photo) {
+      const gap = 24, cw = 448, left = (W - cw * 2 - gap) / 2, ch = 130;
+      const bottom = 1560 - Math.ceil(rows.length / 2) * (ch + gap);
+      const ph = Math.min(bottom - y, 1150), pw = ph * 0.8, px = (W - pw) / 2;
+      c.save(); roundRect(c, px, y, pw, ph, 44); c.clip(); drawPhoto(c, photo, px, y, pw, ph); c.restore();
+      c.strokeStyle = "#d5b468"; c.lineWidth = 6; roundRect(c, px, y, pw, ph, 44); c.stroke();
+      rows.forEach(function (r, i) {
+        const wide = rows.length % 2 === 1 && i === rows.length - 1;
+        cell(r, wide || i % 2 ? left : left + cw + gap, y + ph + gap + Math.floor(i / 2) * (ch + gap), wide ? cw * 2 + gap : cw, ch);
+      });
+    } else if (rows.length) {
+      const h = 215, total = rows.length * (h + 30) - 30, top = y + 20 + Math.max(0, (1540 - y - total) / 2);
+      rows.forEach(function (r, i) { cell(r, 110, top + i * (h + 30), 860, h); });
+    } else {
+      c.fillStyle = "#f5e8c9"; fitText(c, "ليلة نلعبها… ونحتفظ بها", W / 2, 960, 860, 58, 700);
+    }
+    c.fillStyle = "#f5e8c9"; fitText(c, "دفتر مجاني من زاهي", W / 2, 1622, 800, 36, 700);
+    c.direction = "ltr"; c.fillStyle = "#f0d89b"; fitText(c, "zahibox.github.io/night", W / 2, 1676, 800, 40, 800);
+    return canvasBlob(o.cv, "image/png");
+  }
+  function renderStory() {
+    const run = ++storyRun, img = $("storyImg");
+    storyBlob = null;
+    $("shareStoryBtn").disabled = true;
+    $("storyEmpty").hidden = hasContent(state);
+    $("showNames").checked = state.showNames;
+    drawStory().then(function (blob) {
+      if (run !== storyRun || !blob) return;
+      storyBlob = blob;
+      if (img.src) URL.revokeObjectURL(img.src);
+      img.src = URL.createObjectURL(blob);
+      img.alt = summaryText();
+      $("shareStoryBtn").disabled = false;
+    });
+  }
+  function summaryText() {
+    const lines = ["ليلة تحت النجوم ✦", [niceDate(state.date), state.place].filter(Boolean).join(" · ")];
+    if (state.showNames && playerNames().length) lines.push("مين معنا: " + playerNames().join("، "));
+    nightRows().forEach(function (r) { lines.push(r[0] + ": " + r[1]); });
+    lines.push("", "دفتر مجاني من زاهي: " + SITE);
+    return lines.join("\n");
+  }
+
+  // ---------- memories ----------
+  function renderMemories() {
+    $("memoryIdeas").innerHTML = memoryIdeas.map(function (t) { return '<button type="button" class="chip">' + t + "</button>"; }).join("");
+    $("memoryIdeas").querySelectorAll("button").forEach(function (b) {
+      b.onclick = function () { $("memoryTitle").value = b.textContent; $("memoryDetail").focus(); };
+    });
+    const root = $("memoryList");
+    root.innerHTML = state.memories.length ? state.memories.map(function (m, i) {
+      const on = String(state.bestMemory) === String(i);
+      return '<div class="memory-wrap"><button type="button" class="memory-card' + (on ? " selected" : "") + '" data-memory="' + i + '" aria-pressed="' + on + '"><strong>' + (on ? "⭐ " : "✦ ") + esc(m.title) + "</strong><small>" + esc(m.detail) + "</small></button>" +
+        '<button type="button" class="memory-del" data-del="' + i + '" aria-label="احذفوا الذكرى">✕</button></div>';
+    }).join("") : '<p class="empty">ما كتبتوا ذكرى إلى الآن. ابدأوا بأول وحدة 👇</p>';
+    root.querySelectorAll("[data-memory]").forEach(function (b) {
+      b.onclick = function () { state.bestMemory = b.dataset.memory; saveState(); renderMemories(); showToast("هذي اللي بتطلع في بطاقة ليلتكم ✦"); };
+    });
+    root.querySelectorAll("[data-del]").forEach(function (b) {
+      b.onclick = function () {
+        const i = Number(b.dataset.del), best = Number(state.bestMemory);
+        state.memories.splice(i, 1);
+        state.bestMemory = state.memories.length ? String(i === best ? 0 : i < best ? best - 1 : best) : "";
+        saveState();
+        renderMemories();
+      };
+    });
+  }
+
+  // ---------- voting ----------
+  function voteItems() {
+    const items = [];
+    state.selectedActivities.map(activityById).forEach(function (a) { items.push({ id: "act_" + a.id, label: "فعالية", value: a.icon + " " + a.name }); });
+    const treat = [state.food, state.drink].filter(Boolean).join(" · ");
+    if (treat) items.push({ id: "treat", label: "ضيافة الجلسة", value: treat });
+    state.memories.forEach(function (m) { items.push({ id: "mem_" + m.title, label: "ذكرى", value: "✦ " + m.title }); });
+    return items;
+  }
+  function renderVotes() {
+    const items = voteItems(), root = $("voteGrid");
+    $("resetVotesBtn").hidden = !items.length;
+    root.innerHTML = items.length ? items.map(function (it, i) {
+      const v = state.votes[it.id] || { like: 0, heart: 0 };
+      return '<div class="vote-card"><div><small>' + it.label + "</small><strong>" + esc(it.value) + '</strong></div><div class="vote-actions">' +
+        '<button type="button" class="vote-button" data-vote="' + i + '" data-kind="like" aria-label="إعجاب ' + v.like + '">👍 ' + toArabicNum(v.like) + "</button>" +
+        '<button type="button" class="vote-button" data-vote="' + i + '" data-kind="heart" aria-label="قلب ' + v.heart + '">❤️ ' + toArabicNum(v.heart) + "</button></div></div>";
+    }).join("") : '<p class="empty">اختاروا فعاليات أو اكتبوا ذكريات أول، وبعدها صوّتوا عليها هنا.</p>';
+    root.querySelectorAll("[data-vote]").forEach(function (b) {
+      b.onclick = function () {
+        const id = items[b.dataset.vote].id;
+        const v = state.votes[id] = state.votes[id] || { like: 0, heart: 0 };
+        v[b.dataset.kind] += 1;
+        saveState();
+        renderVotes();
+      };
+    });
+  }
+
+  // ---------- backup ----------
+  const BACKUP_META_KEY = "zahi_night_backup_meta", DAY = 86400000;
+  function backupMeta(change) {
+    let m = {};
+    try { m = JSON.parse(localStorage.getItem(BACKUP_META_KEY)) || {}; } catch (e) {}
+    if (change) {
+      Object.assign(m, change);
+      try { localStorage.setItem(BACKUP_META_KEY, JSON.stringify(m)); } catch (e) {}
+      refreshBackupNotice();
+    }
+    return m;
+  }
+  function refreshBackupNotice() {
+    const m = backupMeta(), now = Date.now();
+    const due = !m.lastBackup || now - m.lastBackup > 7 * DAY;
+    const snoozed = m.snoozedAt && now - m.snoozedAt < 3 * DAY;
+    $("backupNotice").hidden = !((state.page === 0 || state.page === LAST) && hasContent(state) && due && !snoozed);
+  }
+  async function exportBackup() {
+    const blob = new Blob([JSON.stringify({ brand: "زاهي", product: PRODUCT, exportedAt: new Date().toISOString(), data: state }, null, 2)], { type: "application/json" });
+    if (await shareOrSave(blob, "zahi-night-backup-" + localDate() + ".json", "نسخة من ليلة تحت النجوم")) {
+      backupMeta({ lastBackup: Date.now() });
+      showToast("انحفظت نسخة من ليلتكم ✦");
+    }
+  }
+  function renderAll() {
+    bindFields(); renderWeather(); renderFilters(); renderActivities(); dealCards();
+    resetGame(); pendingScore = null; renderScores();
+    goTo(state.page);
+    renderTimer();
+  }
+  function restoreBackup(parsed) {
+    const data = parsed && parsed.data && typeof parsed.data === "object" ? parsed.data : parsed;
+    if (!data || !Array.isArray(data.selectedActivities)) { showToast("هذا الملف مو نسخة من دفتر ليلة تحت النجوم."); return; }
+    if (hasContent(state) && !confirm("النسخة بتحل محل الليلة الموجودة الحين. نكمل؟")) return;
+    state = cleanState(data);
+    saveState();
+    renderAll();
+    backupMeta({ lastBackup: Date.now() });
+    showToast("رجعت ليلتكم ✦");
+  }
+
+  // ---------- join Zahi list (shared with the Focus notebook on the same site) ----------
+  const JOIN_KEY = "zahi_focus_joined";
+  const WA_URL = "https://wa.me/966551932032?text=" + encodeURIComponent("هلا زاهي 🌙 جربت دفتر ليلة تحت النجوم، وأبغى توصلني الدفاتر الجديدة");
+  const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScrasgKrOx33f7qofYyYeOhm0LY5RtKKKqjwstfWJTxPaYk1g/formResponse";
+  function joined(via) {
+    try { if (via) localStorage.setItem(JOIN_KEY, JSON.stringify({ via: via, at: Date.now() })); return Boolean(localStorage.getItem(JOIN_KEY)); } catch (e) { return Boolean(via); }
+  }
+  function renderJoin() { $("joinCard").hidden = joined() || (state.page !== 0 && state.page !== LAST); }
+  $("joinWa").onclick = function () {
+    joined("whatsapp");
+    window.open(WA_URL, "_blank", "noopener");
+    showToast("أرسلوا الرسالة في واتساب، وبنعلمكم بالجديد 💬");
+    renderJoin();
+  };
+  $("joinEmailToggle").onclick = function () { const f = $("joinForm"); f.hidden = !f.hidden; if (!f.hidden) $("joinEmail").focus(); };
+  $("joinForm").onsubmit = function (e) {
+    e.preventDefault();
+    const email = $("joinEmail").value.trim(), btn = $("joinSubmit");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { showToast("اكتبوا إيميل صحيح."); return; }
+    btn.disabled = true;
+    const body = new URLSearchParams();
+    body.append("entry.1156161888", email);
+    fetch(FORM_URL, { method: "POST", mode: "no-cors", body: body }).then(function () {
+      joined("email"); renderJoin(); showToast("تم! بنعلمكم أول ما ينزل الجديد ✉️");
+    }).catch(function () { showToast("ما قدرنا نرسل. تأكدوا من النت وجربوا مرة ثانية."); })
+      .finally(function () { btn.disabled = false; });
+  };
+
+  // ---------- wiring ----------
+  document.querySelectorAll("[data-goto]").forEach(function (b) { b.onclick = function () { goTo(b.dataset.goto); }; });
+  $("prevBtn").onclick = function () { goTo(state.page - 1); };
+  $("nextBtn").onclick = function () { goTo(state.page === LAST ? 0 : state.page + 1); };
+
+  $("randomWeatherBtn").onclick = function () {
+    const w = shuffle(weatherOptions.filter(function (x) { return x.id !== state.weather; }))[0];
+    chooseWeather(w.id);
+    $("weatherResult").scrollIntoView({ block: "center" });
+    showToast("طلع لكم: " + w.name);
+  };
+  $("acceptWeatherBtn").onclick = function () {
+    if (!state.weather) { showToast("اختاروا جو أول."); return; }
+    state.acceptedWeather = state.weather;
+    saveState();
+    renderWeather();
+    showToast("تم، هذا جو ليلتكم ✦");
+  };
+  $("openActivityBtn").onclick = function () {
+    if (!state.selectedActivities.length) { showToast("اختاروا فعالية أول."); return; }
+    goTo(4);
+  };
+  $("startActivityBtn").onclick = function () {
+    const a = currentActivity();
+    state.timer = { id: a.id, endsAt: Date.now() + a.mins * 60000 };
+    saveState();
+    renderTimer();
+  };
+  $("stopActivityBtn").onclick = function () { state.timer = null; saveState(); renderTimer(); };
+  $("newDrawBtn").onclick = dealCards;
+  $("gameStartBtn").onclick = startGame;
+  $("gameResetBtn").onclick = resetGame;
+  $("scoreForm").onsubmit = function (e) { e.preventDefault(); saveScore($("scoreName").value); };
+  $("clearScoresBtn").onclick = function () { state.scores = []; state.score = 0; saveState(); renderScores(); };
+  document.querySelectorAll("[data-prompt]").forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll("[data-prompt]").forEach(function (x) { x.classList.toggle("active", x === b); });
+      $("promptText").textContent = groupPrompts[b.dataset.prompt];
+    };
+  });
+  document.querySelectorAll("[data-pen]").forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll("[data-pen]").forEach(function (x) { x.classList.toggle("active", x === b); });
+      penColor = b.dataset.pen;
+    };
+  });
+  $("clearSketchBtn").onclick = function () { state.sketchData = ""; saveState(); renderSketch(); showToast("انمسحت الرسمة."); };
+  $("saveSketchBtn").onclick = async function () { await shareOrSave(await canvasBlob($("sketchCanvas")), "zahi-night-drawing.png", "رسمة ليلتنا"); };
+
+  document.querySelectorAll("[data-sticker]").forEach(function (b) {
+    b.onclick = function () {
+      state.stickers.push({ icon: b.dataset.sticker, x: Math.random() * 70 + 8, y: Math.random() * 55 + 8 });
+      saveState();
+      renderStickers();
+    };
+  });
+  $("clearStickersBtn").onclick = function () { state.stickers = []; saveState(); renderStickers(); };
+  $("photoPick").onclick = function () { $("photoUpload").click(); };
+  $("photoUpload").onchange = async function (e) {
+    const f = e.target.files[0];
+    if (!f) return;
+    const url = URL.createObjectURL(f), im = await loadImage(url);
+    URL.revokeObjectURL(url);
+    e.target.value = "";
+    if (!im) { showToast("ما قدرنا نفتح الصورة. جربوا صورة ثانية."); return; }
+    const k = Math.min(1, 1350 / Math.max(im.width, im.height)), cv = document.createElement("canvas");
+    cv.width = Math.max(1, Math.round(im.width * k));
+    cv.height = Math.max(1, Math.round(im.height * k));
+    const c = cv.getContext("2d");
+    c.fillStyle = "#101a36"; c.fillRect(0, 0, cv.width, cv.height);
+    c.drawImage(im, 0, 0, cv.width, cv.height);
+    state.photoData = cv.toDataURL("image/jpeg", 0.8);
+    renderPhoto();
+    showToast("انضافت صورة الليلة ✦");
+    saveState();
+  };
+  $("downloadPhotoBtn").onclick = async function () {
+    if (!state.photoData) { showToast("اختاروا صورة أول."); return; }
+    await fontsReady();
+    const o = newCanvas(1080, 1350), im = await loadImage(state.photoData);
+    drawPhoto(o.c, im, 0, 0, 1080, 1350);
+    await shareOrSave(await canvasBlob(o.cv, "image/jpeg", 0.92), "zahi-night-photo.jpg", "صورة ليلتنا");
+  };
+
+  $("addMemoryBtn").onclick = function () {
+    const title = $("memoryTitle").value.trim();
+    if (!title) { showToast("اكتبوا عنوان الذكرى أول."); return; }
+    state.memories.push({ title: title, detail: $("memoryDetail").value.trim() });
+    if (state.memories.length === 1) state.bestMemory = "0";
+    $("memoryTitle").value = $("memoryDetail").value = "";
+    saveState();
+    renderMemories();
+    showToast("انحفظت الذكرى ✦");
+  };
+  $("resetVotesBtn").onclick = function () { state.votes = {}; saveState(); renderVotes(); };
+
+  $("showNames").onchange = function (e) { state.showNames = e.target.checked; saveState(); renderStory(); };
+  $("shareStoryBtn").onclick = function () { if (storyBlob) shareOrSave(storyBlob, "zahi-night-" + (state.date || localDate()) + ".png", PRODUCT); };
+  $("shareSummaryBtn").onclick = async function () {
+    const text = summaryText();
+    if (navigator.share) { try { await navigator.share({ title: "بطاقة ليلتنا", text: text }); return; } catch (e) { if (e.name === "AbortError") return; } }
+    try { await navigator.clipboard.writeText(text); showToast("انتسخ الملخص، الصقوه وين ما تبغون ✦"); }
+    catch (e) { showToast("ما قدرنا ننسخ الملخص من هذا المتصفح."); }
+  };
+
+  $("backupBtn").onclick = $("cardBackupBtn").onclick = $("noticeBackupBtn").onclick = exportBackup;
+  $("noticeLaterBtn").onclick = function () { backupMeta({ snoozedAt: Date.now() }); };
+  $("restoreBtn").onclick = function () { $("restoreFileInput").click(); };
+  $("restoreFileInput").onchange = async function (e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    let parsed = null;
+    try { parsed = JSON.parse(await file.text()); } catch (err) {}
+    e.target.value = "";
+    restoreBackup(parsed);
+  };
+  $("resetBtn").onclick = function () {
+    if (!confirm("تبدأون ليلة جديدة؟ بتنمسح بيانات هذي الليلة من الجهاز. إذا تبغونها، احفظوا نسخة أول.")) return;
+    state = freshState();
+    saveState();
+    renderAll();
+    showToast("ليلة جديدة ✦");
+  };
+
+  // ---------- install / offline ----------
+  const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  $("installTopBtn").hidden = standalone;
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEvent = e; $("installBanner").classList.add("show"); });
+  window.addEventListener("appinstalled", function () { $("installBanner").classList.remove("show"); $("installTopBtn").hidden = true; });
+  $("installBannerBtn").onclick = $("installTopBtn").onclick = function () {
+    if (installEvent) { installEvent.prompt(); installEvent = null; $("installBanner").classList.remove("show"); return; }
+    showToast(/iphone|ipad/i.test(navigator.userAgent) ? "من زر المشاركة اختاروا «إضافة إلى الشاشة الرئيسية»." : "من قائمة المتصفح اختاروا «تثبيت التطبيق».");
+  };
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(function () {});
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
+
+  window.addEventListener("resize", function () { if (state.page === 7) renderSketch(); });
+  renderAll();
+})();
+  </script>
+</body>
+</html>

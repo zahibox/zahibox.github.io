@@ -3822,7 +3822,15 @@
 
       ctx.fillStyle = '#647F5D';
       ctx.font = 'bold 20px sans-serif';
-      ctx.fillText('التاريخ: ' + state.ownerDate, 400, 395);
+      ctx.fillText('التاريخ: ' + state.ownerDate, 400, 385);
+
+      ctx.direction = 'ltr';
+      ctx.fillStyle = '#6E2835';
+      ctx.font = 'bold 24px sans-serif';
+      ctx.fillText('@Zahibox', 400, 432);
+      ctx.fillStyle = '#6E4B35';
+      ctx.font = '18px sans-serif';
+      ctx.fillText('zahibox.github.io/focus', 400, 462);
 
       canvas.toBlob(function(blob) {
         const url = blob ? URL.createObjectURL(blob) : canvas.toDataURL('image/png');

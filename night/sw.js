@@ -1,5 +1,5 @@
 // Zahi — Night notebook service worker: works offline after the first visit.
-const CACHE = 'zahi-night-v1';
+const CACHE = 'zahi-night-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-180.png'];
 
 self.addEventListener('install', (e) => {
